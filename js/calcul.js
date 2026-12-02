@@ -1,10 +1,22 @@
 // Calcul du rapport à partir des réponses. Fonctions pures, sans DOM : testées par tools/test-v2.mjs.
 
-/** Valeur numérique de la réponse donnée à une question (par son id). */
+/** Une question s'affiche-t-elle pour l'activité choisie (première réponse) ? */
+export function visible(contenu, reponses, i) {
+  const q = contenu.questions[i];
+  return !q.pour || q.pour.includes(reponses[0]);
+}
+
+/** Index des questions affichées, dans l'ordre, pour l'activité choisie. */
+export function parcours(contenu, reponses) {
+  return contenu.questions.map((q, i) => i).filter(i => visible(contenu, reponses, i));
+}
+
+/** Valeur numérique de la réponse donnée à une question (par son id). 0 si la question est masquée. */
 export function valeur(contenu, reponses, id) {
   const i = contenu.questions.findIndex(q => q.id === id);
   if (i < 0) throw new Error(`Question inconnue : ${id}`);
   const q = contenu.questions[i];
+  if (!visible(contenu, reponses, i)) return 0;
   const choix = reponses[i];
   if (!q.options || choix === null || choix === undefined || !q.options[choix]) return 0;
   return q.options[choix][1];
@@ -14,6 +26,7 @@ export function valeur(contenu, reponses, id) {
 export function libelle(contenu, reponses, i) {
   const q = contenu.questions[i];
   const choix = reponses[i];
+  if (i > 0 && !visible(contenu, reponses, i)) return '';
   if (choix === null || choix === undefined) return '';
   if (q.profil) return contenu.profil[q.profil][choix] || '';
   return q.options[choix] ? q.options[choix][0] : '';
@@ -28,6 +41,9 @@ export function lignes(contenu, reponses) {
   const v = id => valeur(contenu, reponses, id);
   const fiches = v('fiches'), messages = v('messages'), avis = v('avis');
   const magasins = v('magasins'), ressaisies = v('ressaisies'), reporting = v('reporting');
+  const commandes = v('commandes'), devis = v('devis'), tickets = v('tickets');
+  const documentation = v('documentation'), reunions = v('comptes_rendus'), recherche = v('recherche');
+  const pct = x => Math.round(x * 100);
 
   const brut = [
     { id: 'fiches', heures: fiches * h.fiche_minutes / 60 * h.fiche_part,
@@ -41,7 +57,19 @@ export function lignes(contenu, reponses) {
     { id: 'ressaisies', heures: ressaisies * h.semaines_par_mois * h.ressaisie_part,
       hypothese: `${decimal(ressaisies)} h de ressaisie par semaine × ${Math.round(h.ressaisie_part * 100)} % supprimable` },
     { id: 'reporting', heures: reporting * h.semaines_par_mois * h.reporting_part,
-      hypothese: `${reporting} h de reporting par semaine × ${Math.round(h.reporting_part * 100)} % automatisable` }
+      hypothese: `${reporting} h de reporting par semaine × ${Math.round(h.reporting_part * 100)} % automatisable` },
+    { id: 'commandes', heures: commandes * h.semaines_par_mois * h.commande_minutes / 60 * h.commande_part,
+      hypothese: `${nombre(commandes)} commandes par semaine × ${h.commande_minutes} min × ${pct(h.commande_part)} % automatisable` },
+    { id: 'devis', heures: devis * h.devis_minutes / 60 * h.devis_part,
+      hypothese: `${nombre(devis)} devis par mois × ${h.devis_minutes} min × ${pct(h.devis_part)} % gagné sur la rédaction` },
+    { id: 'tickets', heures: tickets * h.semaines_par_mois * h.ticket_minutes / 60 * h.ticket_part,
+      hypothese: `${nombre(tickets)} tickets par semaine × ${h.ticket_minutes} min × ${pct(h.ticket_part)} % gagné sur la réponse` },
+    { id: 'documentation', heures: documentation * h.semaines_par_mois * h.documentation_part,
+      hypothese: `${documentation} h par semaine de documentation ou de réponses répétées × ${pct(h.documentation_part)} %` },
+    { id: 'comptes_rendus', heures: reunions * h.semaines_par_mois * h.compte_rendu_minutes / 60 * h.compte_rendu_part,
+      hypothese: `${reunions} réunions par semaine × ${h.compte_rendu_minutes} min de compte rendu × ${pct(h.compte_rendu_part)} %` },
+    { id: 'recherche', heures: recherche * h.semaines_par_mois * h.recherche_part,
+      hypothese: `${decimal(recherche)} h de recherche par semaine × ${pct(h.recherche_part)} % évitable` }
   ];
 
   return brut

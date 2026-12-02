@@ -1,7 +1,7 @@
 // Parcours du Check-up IA v2 : accueil → 12 questions → email → rapport.
 
 import { $, el, vider, copier, annoncer } from './dom.js';
-import { rapport as calculer, libelle, nombre } from './calcul.js';
+import { rapport as calculer, libelle, nombre, parcours } from './calcul.js';
 import { afficher } from './rapport.js';
 import * as suivi from './suivi.js';
 
@@ -52,7 +52,7 @@ function fermer(depuisHistorique) {
   if ($('parcours').hidden) return;
   if (!depuisHistorique && entreeHistorique) { history.back(); return; } // popstate rappellera fermer(true)
   const ecran = ecranCourant();
-  if (!etat.debloque && ecran === 'ecran-question') suivi.compter(`quitter-q-${String(etat.i + 1).padStart(2, '0')}`, `Quitter à la question ${etat.i + 1}`);
+  if (!etat.debloque && ecran === 'ecran-question') suivi.compter(`quitter-q-${contenu.questions[etat.i].id}`, `Quitter à la question ${contenu.questions[etat.i].id}`);
   else if (ecran === 'ecran-email') suivi.compter('quitter-email', 'Quitter à l\'étape email');
   else suivi.compter('quitter-rapport', 'Quitter le rapport');
   entreeHistorique = false;
@@ -79,12 +79,14 @@ function options(q) {
 
 function poserQuestion() {
   const q = contenu.questions[etat.i];
-  const total = contenu.questions.length;
-  $('q-compteur').textContent = `Question ${etat.i + 1} sur ${total}`;
-  $('q-progression').style.width = `${(etat.i / total) * 100}%`;
+  // Avant le choix de l'activité, on annonce la longueur du parcours le plus fréquent.
+  const liste = etat.reponses[0] === undefined || etat.reponses[0] === null ? parcours(contenu, [0]) : parcours(contenu, etat.reponses);
+  const rang = Math.max(0, liste.indexOf(etat.i));
+  $('q-compteur').textContent = `Question ${rang + 1} sur ${liste.length}`;
+  $('q-progression').style.width = `${(rang / liste.length) * 100}%`;
   $('q-titre').textContent = q.titre;
   $('q-aide').textContent = q.aide;
-  $('q-retour').hidden = etat.i === 0;
+  $('q-retour').hidden = rang === 0;
 
   vider($('q-options')).append(...options(q).map((o, k) =>
     el('button', {
@@ -94,15 +96,17 @@ function poserQuestion() {
     }, o[0])));
 
   etat.tempsQuestion = Date.now();
-  suivi.compter(`q-${String(etat.i + 1).padStart(2, '0')}`, `Question ${etat.i + 1} affichée`);
+  suivi.compter(`q-${q.id}`, `Question affichée : ${q.id}`);
   haut();
   $('q-options').firstElementChild.focus({ preventScroll: true });
 }
 
 function repondre(k) {
   etat.reponses[etat.i] = k;
-  if (etat.i < contenu.questions.length - 1) {
-    etat.i += 1;
+  const liste = parcours(contenu, etat.reponses);
+  const suivante = liste[liste.indexOf(etat.i) + 1];
+  if (suivante !== undefined) {
+    etat.i = suivante;
     poserQuestion();
   } else {
     demanderEmail();
@@ -130,7 +134,7 @@ function donneesLead(r) {
     prenom: $('e-prenom').value.trim().slice(0, 80),
     entreprise: $('e-entreprise').value.trim().slice(0, 120),
     profil: profil(),
-    reponses: contenu.questions.map((q, i) => ({ question: q.titre, reponse: libelle(contenu, etat.reponses, i) })),
+    reponses: parcours(contenu, etat.reponses).map(i => ({ question: contenu.questions[i].titre, reponse: libelle(contenu, etat.reponses, i) })),
     heures: r.total,
     cout_horaire: etat.cout,
     euros: r.euros,
@@ -267,13 +271,17 @@ function brancher() {
   $('btn-exemple').addEventListener('click', voirExemple);
   $('btn-exemple-2').addEventListener('click', voirExemple);
   $('q-retour').addEventListener('click', () => {
-    if (etat.i === 0) return;
+    const liste = parcours(contenu, etat.reponses);
+    const rang = liste.indexOf(etat.i);
+    if (rang <= 0) return;
     etat.retours += 1;
-    etat.i -= 1;
+    etat.i = liste[rang - 1];
     poserQuestion();
   });
   $('e-retour').addEventListener('click', () => {
     etat.retours += 1;
+    const liste = parcours(contenu, etat.reponses);
+    etat.i = liste[liste.length - 1];
     montrer('ecran-question');
     poserQuestion();
   });
@@ -288,7 +296,7 @@ function brancher() {
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState !== 'hidden' || etat.debloque) return;
     const ecran = ecranCourant();
-    if (ecran === 'ecran-question') suivi.compter(`abandon-q-${String(etat.i + 1).padStart(2, '0')}`, `Abandon à la question ${etat.i + 1}`);
+    if (ecran === 'ecran-question') suivi.compter(`abandon-q-${contenu.questions[etat.i].id}`, `Abandon à la question ${contenu.questions[etat.i].id}`);
     else if (ecran === 'ecran-email') suivi.compter('abandon-email', 'Abandon à l\'étape email');
   });
 }
