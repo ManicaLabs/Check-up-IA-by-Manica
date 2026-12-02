@@ -1,5 +1,7 @@
 # Réception des contacts (leads) dans une Google Sheet
 
+> Version actuelle du test : la mise en service des onglets « Leads v2 » et « Suivi v2 » est décrite dans [CHECKUP.md](CHECKUP.md). Le reste de ce document décrit l'ancienne version (archivée dans `v1/`), dont l'onglet « Leads » continue de fonctionner.
+
 Depuis la v2, le visiteur voit son score librement, puis laisse son nom et son e-mail pour débloquer son diagnostic détaillé. Ces informations partent vers une **application web Google Apps Script** qui les range dans une Google Sheet, vous prévient par e-mail et envoie au visiteur son diagnostic.
 
 Le code est dans [`tools/apps-script/Code.gs`](../tools/apps-script/Code.gs).

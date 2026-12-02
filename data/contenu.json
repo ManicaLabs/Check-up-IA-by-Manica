@@ -1,11 +1,11 @@
 {
-  "_aide": "Textes et hypothèses du Check-up IA v2. Toute modification est vérifiée par node tools/test-v2.mjs.",
+  "_aide": "Textes et hypothèses du Check-up IA v2. Toute modification est vérifiée par node tools/test.mjs.",
   "version": "2.0.0",
 
   "contact": {
     "lien_rdv": "https://calendar.app.google/dQyJBwpYKtc184NdA",
     "interlocuteur": "Cédric Delalande",
-    "confidentialite": "../mentions-legales.html#vos-donnees"
+    "confidentialite": "mentions-legales.html#vos-donnees"
   },
 
   "leads": {

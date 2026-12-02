@@ -2,7 +2,7 @@
    À garder identiques : toute évolution se fait d'abord dans le design system. */
 @font-face {
   font-family: "Figtree";
-  src: url("../../fonts/figtree-latin.woff2") format("woff2");
+  src: url("../fonts/figtree-latin.woff2") format("woff2");
   font-weight: 300 900;
   font-style: normal;
   font-display: swap;

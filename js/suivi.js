@@ -28,7 +28,7 @@ export function compterPageVue() {
   const go = () => {
     try {
       const gc = window.goatcounter;
-      if (gc && typeof gc.count === 'function') gc.count({ path: '/v2/', title: 'Check-up IA v2' });
+      if (gc && typeof gc.count === 'function') gc.count({ path: '/', title: 'Check-up IA' });
     } catch (e) { /* mesure indisponible */ }
   };
   addEventListener('load', () => {

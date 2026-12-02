@@ -1,27 +1,32 @@
 // Service worker du Check-up IA : rend l'app disponible hors ligne.
 // Réseau d'abord (contenu toujours frais en ligne), cache en secours.
 // Incrémenter VERSION à chaque déploiement qui modifie la liste PRECACHE.
-const VERSION = 'v2.2.0';
+const VERSION = 'v3.0.0';
 const CACHE = `checkup-ia-${VERSION}`;
 const PRECACHE = [
   './',
   'index.html',
-  'config.json',
-  'questions.json',
+  'data/contenu.json',
+  'css/jetons.css',
+  'css/base.css',
+  'css/parcours.css',
+  'css/rapport.css',
+  'js/main.js',
+  'js/calcul.js',
+  'js/rapport.js',
+  'js/suivi.js',
+  'js/dom.js',
+  'js/theme.js',
   'manifest.webmanifest',
   'favicon-32.png',
   'apple-touch-icon.png',
   'icon-192.png',
   'icon-512.png',
   'icon-maskable-512.png',
-  'img/logo-manica-baseline-600.png',
-  'img/logo-manica-baseline-900.png',
   'img/logo-manica-300.png',
-  'img/cedric-delalande.jpg',
   'mentions-legales.html',
   'pages.css',
   'fonts/figtree-latin.woff2',
-  'fonts/geist-mono-latin.woff2',
   'img/grain.png'
 ];
 const DELAI_RESEAU_MS = 4000;

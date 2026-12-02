@@ -1,4 +1,4 @@
-# Check-up IA v2 : rapport chiffré
+# Check-up IA : rapport chiffré
 
 La v2 ne note plus les connaissances de la personne : elle chiffre ce que l'IA et l'automatisation feraient gagner à **son entreprise**. 12 questions sur l'activité, puis, contre un email professionnel, un rapport :
 
@@ -8,36 +8,36 @@ La v2 ne note plus les connaissances de la personne : elle chiffre ce que l'IA e
 - niveau de risque sur les données (usage actuel, règles, RGPD, AI Act) ;
 - plan sur 90 jours et prompts prêts à l'emploi.
 
-Elle vit dans `v2/` et sera servie à `https://checkup-ia.manica.fr/v2/`, à côté de la v1 qui ne change pas. Elle réutilise les polices, le logo, le grain et les jetons « Forêt et ambre » de la v1.
+Depuis le 2 décembre 2026, c'est la page d'accueil de https://checkup-ia.manica.fr/. L'ancienne version (test de connaissances, score sur 100) est archivée dans `v1/`, servie à `/v1/` sans indexation, avec ses outils (`v1/outils/`) et son cahier des charges (`v1/docs/CDC.md`). Le tag git `v1-archive` pointe sur son dernier état complet. L'adresse `/v2/` redirige vers la racine.
 
 ## Fichiers
 
 | Fichier | Rôle |
 |---|---|
-| `v2/index.html` | Structure des 4 écrans (accueil, question, email, rapport) |
-| `v2/data/contenu.json` | Tous les textes, les questions, les cas d'usage, les hypothèses de calcul, l'adresse des leads |
-| `v2/css/jetons.css` | Jetons du design system, copiés de la v1 |
-| `v2/css/base.css` | Typographie, boutons, champs, en-tête, bloc forêt |
-| `v2/css/parcours.css` | Accueil, questions, étape email |
-| `v2/css/rapport.css` | Rapport et barre d'action fixe |
-| `v2/js/main.js` | Parcours et écrans |
-| `v2/js/calcul.js` | Calculs (fonctions pures, testées) |
-| `v2/js/rapport.js` | Affichage du rapport et version texte copiable |
-| `v2/js/suivi.js` | GoatCounter et envoi à Apps Script |
-| `v2/js/dom.js` | Création d'éléments (texte toujours via `textContent`), copie, message bref |
-| `v2/js/theme.js` | Bouton clair / sombre (même clé que la v1) |
-| `tools/test-v2.mjs` | Vérification du contenu et des calculs |
+| `index.html` | Structure des 4 écrans (accueil, question, email, rapport) |
+| `data/contenu.json` | Tous les textes, les questions, les cas d'usage, les hypothèses de calcul, l'adresse des leads |
+| `css/jetons.css` | Jetons du design system, copiés de la v1 |
+| `css/base.css` | Typographie, boutons, champs, en-tête, bloc forêt |
+| `css/parcours.css` | Accueil, questions, étape email |
+| `css/rapport.css` | Rapport et barre d'action fixe |
+| `js/main.js` | Parcours et écrans |
+| `js/calcul.js` | Calculs (fonctions pures, testées) |
+| `js/rapport.js` | Affichage du rapport et version texte copiable |
+| `js/suivi.js` | GoatCounter et envoi à Apps Script |
+| `js/dom.js` | Création d'éléments (texte toujours via `textContent`), copie, message bref |
+| `js/theme.js` | Bouton clair / sombre (même clé que la v1) |
+| `tools/test.mjs` | Vérification du contenu et des calculs |
 
 ## Modifier le contenu
 
-Tout se fait dans `v2/data/contenu.json` : questions, valeurs des réponses, textes des cas d'usage, hypothèses (`hypotheses`), textes des risques. Puis :
+Tout se fait dans `data/contenu.json` : questions, valeurs des réponses, textes des cas d'usage, hypothèses (`hypotheses`), textes des risques. Puis :
 
 ```bash
-node tools/test-v2.mjs
-python3 -m http.server 8000   # puis http://localhost:8000/v2/
+node tools/test.mjs
+python3 -m http.server 8000   # puis http://localhost:8000/
 ```
 
-Si une hypothèse change, les valeurs attendues de l'exemple dans `tools/test-v2.mjs` changent aussi : c'est voulu, le test oblige à vérifier le nouveau chiffre.
+Si une hypothèse change, les valeurs attendues de l'exemple dans `tools/test.mjs` changent aussi : c'est voulu, le test oblige à vérifier le nouveau chiffre.
 
 ## Règle d'interface
 
@@ -62,9 +62,10 @@ Le code v2 est ajouté à `tools/apps-script/Code.gs` (fonctions `checkupV2_`, `
 2. Exécuter `installerV2` (crée les onglets Leads v2 et Suivi v2), puis `testerEmailsV2` pour voir les deux e-mails.
 3. **Déployer → Gérer les déploiements → ✏️ → Nouvelle version → Déployer.** L'URL ne change pas.
 
-## Avant de remplacer la v1
+## Encore à faire
 
 - Faire valider les hypothèses de calcul (temps par fiche, par message, parts automatisables) et les textes « version sur mesure ».
-- Mettre à jour `mentions-legales.html#vos-donnees` : suivi des parties lues et des actions après l'email.
-- Passer `<meta name="robots">` de `noindex` à `index` dans `v2/index.html`, ou déplacer la v2 à la racine.
+- Faire relire la partie « Vos données » de `mentions-legales.html`, mise à jour pour cette version.
+- Remplacer `og-image.png` (image de partage), qui montre encore l'ancien test.
+- Mettre à jour les textes de manica.fr qui parlent du « score sur 100 ».
 - Ajouter les UTM aux liens des campagnes lemlist (`?utm_source=lemlist&utm_campaign=…`).

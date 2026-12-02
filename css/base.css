@@ -26,7 +26,7 @@ body::after {
   inset: 0;
   z-index: 40;
   pointer-events: none;
-  background-image: url("../../img/grain.png");
+  background-image: url("../img/grain.png");
   opacity: .35;
 }
 

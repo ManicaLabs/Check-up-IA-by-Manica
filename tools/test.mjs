@@ -1,11 +1,11 @@
-// Vérifie le Check-up IA v2 sans navigateur : contenu cohérent et calculs justes.
-// Usage : node tools/test-v2.mjs (depuis la racine du dépôt).
+// Vérifie le Check-up IA sans navigateur : contenu cohérent et calculs justes.
+// Usage : node tools/test.mjs (depuis la racine du dépôt).
 
 import { readFileSync } from 'node:fs';
 import { strict as assert } from 'node:assert';
-import { lignes, rapport, risque, priorites, fourchette, valeur } from '../v2/js/calcul.js';
+import { lignes, rapport, risque, priorites, fourchette, valeur } from '../js/calcul.js';
 
-const contenu = JSON.parse(readFileSync(new URL('../v2/data/contenu.json', import.meta.url), 'utf8'));
+const contenu = JSON.parse(readFileSync(new URL('../data/contenu.json', import.meta.url), 'utf8'));
 let ok = 0;
 const test = (nom, fn) => {
   try { fn(); ok += 1; console.log(`ok  ${nom}`); }

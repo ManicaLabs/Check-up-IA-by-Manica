@@ -1,4 +1,4 @@
 # Outils de test : dépendances et captures locales
-tools/node_modules/
-tools/package-lock.json
-tools/.e2e-captures/
+v1/outils/node_modules/
+v1/outils/package-lock.json
+v1/outils/.e2e-captures/
