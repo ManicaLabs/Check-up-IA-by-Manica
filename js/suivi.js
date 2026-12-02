@@ -6,17 +6,21 @@
 
 const CLE_ATTENTE = 'checkup-ia:v2:lead-en-attente';
 
+// Hors de checkup-ia.manica.fr (aperçu d'une branche, test en local), rien n'est compté ni envoyé.
+const PRODUCTION = location.hostname === 'checkup-ia.manica.fr';
+
 const session = Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
 const debut = Date.now();
 let leadId = null;
 let urlLeads = '';
 
 export function configurer(url) {
-  urlLeads = url || '';
+  urlLeads = PRODUCTION ? (url || '') : '';
 }
 
 /** Événement anonyme vers GoatCounter. Ne doit jamais gêner le test. */
 export function compter(chemin, titre) {
+  if (!PRODUCTION) return;
   try {
     const gc = window.goatcounter;
     if (gc && typeof gc.count === 'function') gc.count({ path: `v2/${chemin}`, title: titre || chemin, event: true });
@@ -26,6 +30,7 @@ export function compter(chemin, titre) {
 /** Page vue, comptée une fois la page visible (même logique que la v1). */
 export function compterPageVue() {
   const go = () => {
+    if (!PRODUCTION) return;
     try {
       const gc = window.goatcounter;
       if (gc && typeof gc.count === 'function') gc.count({ path: '/', title: 'Check-up IA' });
