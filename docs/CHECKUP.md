@@ -8,7 +8,7 @@ La v2 ne note plus les connaissances de la personne : elle chiffre ce que l'IA e
 - niveau de risque sur les données (usage actuel, règles, RGPD, AI Act) ;
 - plan sur 90 jours et prompts prêts à l'emploi.
 
-Depuis le 2 décembre 2026, c'est la page d'accueil de https://checkup-ia.manica.fr/. L'ancienne version (test de connaissances, score sur 100) est archivée dans `v1/`, servie à `/v1/` sans indexation, avec ses outils (`v1/outils/`) et son cahier des charges (`v1/docs/CDC.md`). Le tag git `v1-archive` pointe sur son dernier état complet. L'adresse `/v2/` redirige vers la racine.
+Depuis le 2 décembre 2026, c'est la page d'accueil de https://checkup-ia.manica.fr/. L'ancienne version (test de connaissances, score sur 100) est archivée dans `v1/`, servie à `/v1/` sans indexation, avec ses outils (`v1/outils/`) et son cahier des charges (`v1/docs/CDC.md`). La branche git `archive-v1` garde son dernier état complet. L'adresse `/v2/` redirige vers la racine.
 
 ## Fichiers
 

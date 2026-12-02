@@ -27,4 +27,4 @@ Documentation complète : [docs/CHECKUP.md](docs/CHECKUP.md).
 
 ## Version précédente (archive)
 
-L'ancien test (10 questions de connaissances, score sur 100) est archivé dans `v1/`, toujours consultable à https://checkup-ia.manica.fr/v1/ (non indexé), avec ses outils dans `v1/outils/` et son cahier des charges dans `v1/docs/CDC.md`. Son dernier état complet est aussi gardé par le tag git `v1-archive`.
+L'ancien test (10 questions de connaissances, score sur 100) est archivé dans `v1/`, toujours consultable à https://checkup-ia.manica.fr/v1/ (non indexé), avec ses outils dans `v1/outils/` et son cahier des charges dans `v1/docs/CDC.md`. Son dernier état complet est aussi gardé dans la branche git `archive-v1`.
