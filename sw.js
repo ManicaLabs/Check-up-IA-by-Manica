@@ -1,7 +1,7 @@
 // Service worker du Check-up IA : rend l'app disponible hors ligne.
 // Réseau d'abord (contenu toujours frais en ligne), cache en secours.
 // Incrémenter VERSION à chaque déploiement qui modifie la liste PRECACHE.
-const VERSION = 'v3.0.0';
+const VERSION = 'v3.1.0';
 const CACHE = `checkup-ia-${VERSION}`;
 const PRECACHE = [
   './',
@@ -17,6 +17,8 @@ const PRECACHE = [
   'js/suivi.js',
   'js/dom.js',
   'js/theme.js',
+  'js/pdf.js',
+  'js/vendor/jspdf-4.2.1.umd.min.js',
   'manifest.webmanifest',
   'favicon-32.png',
   'apple-touch-icon.png',

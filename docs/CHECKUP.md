@@ -22,7 +22,9 @@ Depuis le 2 décembre 2026, c'est la page d'accueil de https://checkup-ia.manica
 | `css/rapport.css` | Rapport et barre d'action fixe |
 | `js/main.js` | Parcours et écrans |
 | `js/calcul.js` | Calculs (fonctions pures, testées) |
-| `js/rapport.js` | Affichage du rapport et version texte copiable |
+| `js/rapport.js` | Affichage du rapport |
+| `js/pdf.js` | Rapport en PDF téléchargeable (jsPDF, chargé seulement au clic) |
+| `js/vendor/jspdf-4.2.1.umd.min.js` | Bibliothèque jsPDF 4.2.1, licence MIT (`LICENSE-jspdf.txt`) |
 | `js/suivi.js` | GoatCounter et envoi à Apps Script |
 | `js/dom.js` | Création d'éléments (texte toujours via `textContent`), copie, message bref |
 | `js/theme.js` | Bouton clair / sombre (même clé que la v1) |
@@ -41,16 +43,16 @@ Si une hypothèse change, les valeurs attendues de l'exemple dans `tools/test.mj
 
 ## Règle d'interface
 
-L'action principale de chaque écran est visible sans défiler, sur téléphone (390 × 700) comme sur ordinateur (1280 × 720) : bouton « Commencer » dans le bloc d'accueil, dernière réponse de chaque question, bouton « Voir mon rapport », barre fixe « Copier le rapport » sur le rapport.
+L'action principale de chaque écran est visible sans défiler, sur téléphone (390 × 700) comme sur ordinateur (1280 × 720) : bouton « Commencer » dans le bloc d'accueil, dernière réponse de chaque question, bouton « Voir mon rapport », barre fixe « Télécharger le rapport (PDF) » sur le rapport.
 
 ## Données collectées
 
-**GoatCounter, anonyme** (chemins `v2/…`, sans donnée personnelle) : page vue, début, chaque question affichée (`v2/q-01` à `v2/q-12`), abandon (`v2/abandon-q-07`, `v2/abandon-email`), étape email affichée, email refusé, rapport débloqué, parties lues, prompt copié, coût horaire modifié, rapport copié, clic sur le rendez-vous, exemple ouvert. Le taux d'abandon question par question se lit en comparant `q-NN` et `q-NN+1`.
+**GoatCounter, anonyme** (chemins `v2/…`, sans donnée personnelle) : page vue, début, chaque question affichée (`v2/q-01` à `v2/q-12`), abandon (`v2/abandon-q-07`, `v2/abandon-email`), étape email affichée, email refusé, rapport débloqué, parties lues, prompt copié, coût horaire modifié, rapport téléchargé, clic sur le rendez-vous, exemple ouvert. Le taux d'abandon question par question se lit en comparant `q-NN` et `q-NN+1`.
 
 **Apps Script, après l'email** (même application web que la v1, `leads.url`) :
 
 - `type: "checkup-v2"` → une ligne dans l'onglet **Leads v2** : date, email, prénom, entreprise, profil, heures, coût horaire, euros, priorités, risque, toutes les réponses, durée du test, retours en arrière, provenance (`utm_*`, `ref`, referrer), page, id. Puis une notification à `NOTIFIER` et le rapport envoyé par email au visiteur.
-- `type: "checkup-v2-suivi"` → une ligne dans l'onglet **Suivi v2** par action dans le rapport : partie lue, prompt ouvert ou copié, coût horaire modifié, rapport copié, clic sur le rendez-vous, recommencer. Rattachée au contact par son id.
+- `type: "checkup-v2-suivi"` → une ligne dans l'onglet **Suivi v2** par action dans le rapport : partie lue, prompt ouvert ou copié, coût horaire modifié, rapport téléchargé, clic sur le rendez-vous, recommencer. Rattachée au contact par son id.
 
 Rien d'identifiant ne part avant que la personne donne son email. Champ piège invisible contre les robots ; contact gardé sur l'appareil et renvoyé à la visite suivante si le réseau coupe.
 

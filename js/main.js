@@ -1,8 +1,8 @@
 // Parcours du Check-up IA v2 : accueil → 12 questions → email → rapport.
 
-import { $, el, vider, copier } from './dom.js';
+import { $, el, vider, copier, annoncer } from './dom.js';
 import { rapport as calculer, libelle } from './calcul.js';
-import { afficher, texte } from './rapport.js';
+import { afficher } from './rapport.js';
 import * as suivi from './suivi.js';
 
 const ECRANS = ['ecran-accueil', 'ecran-question', 'ecran-email', 'ecran-rapport'];
@@ -167,11 +167,23 @@ function afficherRapport() {
   document.querySelectorAll('#rapport [data-section]').forEach(s => observateur.observe(s));
 }
 
-function copierRapport() {
-  const r = calculer(contenu, etat.reponses, etat.cout);
-  copier(texte(r, contenu, { cout: etat.cout, profil: profil() }), 'Rapport copié');
-  suivi.compter('rapport-copie', 'Rapport copié');
-  suivi.suivreContact('rapport_copie');
+async function telechargerRapport() {
+  const bouton = $('btn-telecharger');
+  const libelleInitial = bouton.textContent;
+  bouton.disabled = true;
+  bouton.textContent = 'Préparation du PDF…';
+  try {
+    const { telecharger } = await import('./pdf.js');
+    const r = calculer(contenu, etat.reponses, etat.cout);
+    await telecharger(r, contenu, { cout: etat.cout, profil: profil() });
+    suivi.compter('rapport-telecharge', 'Rapport téléchargé (PDF)');
+    suivi.suivreContact('rapport_telecharge');
+  } catch (e) {
+    annoncer('Le téléchargement n\'a pas abouti. Réessayez.');
+  } finally {
+    bouton.disabled = false;
+    bouton.textContent = libelleInitial;
+  }
 }
 
 function recommencer() {
@@ -211,7 +223,7 @@ function brancher() {
     poserQuestion();
   });
   $('form-email').addEventListener('submit', validerEmail);
-  $('btn-copier').addEventListener('click', copierRapport);
+  $('btn-telecharger').addEventListener('click', telechargerRapport);
   $('btn-refaire').addEventListener('click', recommencer);
 
   // Abandon : la page passe en arrière-plan avant le rapport. Anonyme : on note seulement l'étape.

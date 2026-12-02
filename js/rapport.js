@@ -129,7 +129,7 @@ function fin(r, contenu, etat) {
   return section('fin', '',
     el('div', { class: 'bloc-foret', 'data-theme': 'foret' },
       el('h2', {}, 'Gardez ce rapport'),
-      el('p', { class: 'chapo' }, 'Copiez-le pour le partager avec votre équipe, puis remplacez nos hypothèses par vos chiffres réels au bout d\'un mois de test.'),
+      el('p', { class: 'chapo' }, 'Téléchargez-le en PDF pour le partager avec votre équipe, puis remplacez nos hypothèses par vos chiffres réels au bout d\'un mois de test.'),
       el('p', { class: 'petit discret' }, `Une question sur votre rapport ? ${contenu.contact.interlocuteur}, de Manica, répond volontiers : `,
         el('a', { href: contenu.contact.lien_rdv, target: '_blank', rel: 'noopener', onclick: () => etat.surRdv && etat.surRdv() }, 'prendre 30 minutes'), '.')
     )
@@ -147,18 +147,4 @@ export function afficher(conteneur, r, contenu, etat) {
     prompts(r, etat) || '',
     fin(r, contenu, etat)
   );
-}
-
-/** Version texte, pour la copie. */
-export function texte(r, contenu, etat) {
-  const f = fourchette(contenu, r.total, etat.cout);
-  return [
-    `Check-up IA Manica · ${etat.profil}`, '',
-    `Heures récupérables : environ ${nombre(r.total)} h par mois, soit ${euros(f)} par an (coût horaire ${etat.cout} €).`, '',
-    'Détail :', ...r.lignes.map(l => `- ${l.titre} : ${nombre(l.heures)} h/mois (${l.hypothese})`), '',
-    'Priorités :', ...r.priorites.map((p, i) =>
-      `${i + 1}. ${p.titre} (${nombre(p.heures)} h/mois)\n   Solution : ${p.solution}\n   Pour tester seul : ${p.seul}\n   Version sur mesure : ${p.sur_mesure}\n   Premier pas : ${p.premier_pas}`), '',
-    `Risque sur les données : ${r.risque.niveau}`, ...r.risque.constats.map(c => `- ${c}`), '',
-    'Plan 90 jours :', ...r.plan.map(p => `- ${p.periode} : ${p.texte}`)
-  ].join('\n');
 }
