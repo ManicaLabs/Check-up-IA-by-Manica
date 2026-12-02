@@ -8,7 +8,7 @@ Adresse : https://checkup-ia.manica.fr/. Gratuit et sans engagement. Code source
 - 12 questions d'un clic : activité, fonction, effectif, fiches produits, messages clients, avis, points de vente, ressaisies entre outils, tableaux de bord, outils reliés ou non, usage actuel de l'IA, règles sur les données.
 - Le rapport est calculé dans le navigateur par des règles simples, sans modèle d'IA, avec des hypothèses prudentes affichées ligne par ligne (par exemple : fiches par mois × 20 min × 50 % automatisable).
 - Il donne : les heures récupérables par mois et une fourchette en euros par an (coût horaire réglable), le détail par cas d'usage, 3 priorités avec la solution et deux façons de la mettre en place (seul avec un outil du marché, ou en version sur mesure), un niveau de risque sur les données (RGPD, AI Act), un plan sur 90 jours et des prompts prêts à l'emploi.
-- Le rapport détaillé s'affiche contre une adresse e-mail professionnelle et est aussi envoyé par e-mail.
+- Le rapport détaillé s'affiche contre une adresse e-mail professionnelle et se télécharge en PDF.
 - Données : avant l'e-mail, seule une mesure d'audience anonyme et sans cookie (GoatCounter) est faite. Avec l'e-mail, Manica reçoit les réponses, le rapport et ce que la personne fait dans son rapport ; rien n'est revendu.
 
 ## Éditeur

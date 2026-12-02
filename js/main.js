@@ -1,7 +1,7 @@
 // Parcours du Check-up IA v2 : accueil → 12 questions → email → rapport.
 
 import { $, el, vider, copier, annoncer } from './dom.js';
-import { rapport as calculer, libelle } from './calcul.js';
+import { rapport as calculer, libelle, nombre } from './calcul.js';
 import { afficher } from './rapport.js';
 import * as suivi from './suivi.js';
 
@@ -195,22 +195,40 @@ function recommencer() {
   montrer('ecran-accueil');
 }
 
+// --- Aperçu du rapport sur l'accueil (calculé sur les réponses fictives de l'exemple) ---
+
+function apercu() {
+  const r = calculer(contenu, contenu.exemple.reponses, contenu.hypotheses.cout_horaire);
+  const max = Math.max(1, ...r.lignes.map(l => l.heures));
+  $('apercu-heures').textContent = nombre(r.total);
+  $('apercu-euros').textContent = `soit ${nombre(r.euros.bas)} à ${nombre(r.euros.haut)} € par an`;
+  vider($('apercu-barres')).append(...r.lignes.slice(0, 4).map(l =>
+    el('div', { class: 'apercu-ligne' },
+      el('b', {}, l.titre),
+      el('span', {}, `${nombre(l.heures)} h`),
+      el('div', { class: 'piste' }, el('i', { class: l.marche ? '' : 'integration', style: { width: `${(l.heures / max) * 100}%` } })))));
+}
+
 // --- Démarrage ---
 
 function brancher() {
-  $('btn-commencer').addEventListener('click', () => {
+  const commencer = () => {
     etat.demo = false;
     etat.i = 0;
     montrer('ecran-question');
     suivi.compter('debut', 'Check-up commencé');
     poserQuestion();
-  });
-  $('btn-exemple').addEventListener('click', () => {
+  };
+  const voirExemple = () => {
     etat.demo = true;
     etat.reponses = [...contenu.exemple.reponses];
     suivi.compter('exemple', 'Exemple de rapport ouvert');
     afficherRapport();
-  });
+  };
+  $('btn-commencer').addEventListener('click', commencer);
+  $('btn-commencer-2').addEventListener('click', () => { suivi.compter('debut-bas-de-page', 'Commencer (bas de page)'); commencer(); });
+  $('btn-exemple').addEventListener('click', voirExemple);
+  $('btn-exemple-2').addEventListener('click', voirExemple);
   $('q-retour').addEventListener('click', () => {
     if (etat.i === 0) return;
     etat.retours += 1;
@@ -248,7 +266,9 @@ async function demarrer() {
   suivi.configurer(contenu.leads.url);
   suivi.renvoyerLeadEnAttente();
   brancher();
+  apercu();
   $('btn-commencer').disabled = false;
+  $('btn-commencer-2').disabled = false;
 }
 
 demarrer();
