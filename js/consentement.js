@@ -54,6 +54,8 @@
       var avant = lire();
       ecrire(choix);
       bandeau.hidden = true;
+      // Sans cela, le rechargement qui suit un retrait rouvrirait le bandeau.
+      if (w.location.hash === '#cookies') w.history.replaceState(null, '', w.location.pathname + w.location.search);
       if (choix === 'accepte') chargerGoogle();
       else if (avant === 'accepte' || w.googleCharge) {
         w['ga-disable-' + FLUX] = true; // interrupteur de Google : plus d'envoi ni de cookie en quittant la page
