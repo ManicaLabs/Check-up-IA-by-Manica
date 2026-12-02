@@ -157,6 +157,20 @@
   </section>
 
   <!-- Une question par écran : la dernière réponse reste visible sans défiler. -->
+</main>
+
+<!-- Le test s'ouvre par-dessus l'accueil : on le termine, ou on le quitte pour revenir à l'accueil
+     (bouton « Quitter », touche Échap ou bouton retour du navigateur). -->
+<div class="parcours" id="parcours" role="dialog" aria-modal="true" aria-label="Check-up IA" hidden>
+  <div class="parcours-entete">
+    <div class="wrap">
+      <img class="logo" src="img/logo-manica-300.png" width="300" height="111" alt="Manica">
+      <button type="button" class="bouton-quitter" id="btn-quitter" aria-label="Quitter le check-up et revenir à l'accueil">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <span>Quitter</span>
+      </button>
+    </div>
+  </div>
   <section id="ecran-question" class="bande bande-serree" hidden>
     <div class="wrap colonne">
       <div class="ligne-etape">
@@ -216,7 +230,7 @@
       </div>
     </div>
   </section>
-</main>
+</div>
 
 <div class="toast" id="toast" role="status"></div>
 

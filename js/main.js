@@ -19,10 +19,48 @@ const etat = {
   retours: 0
 };
 
+// L'accueil est la page ; les trois autres écrans s'affichent dans la surimpression #parcours.
+// À l'ouverture, une entrée est ajoutée à l'historique : le bouton retour du navigateur ferme le test
+// et ramène à l'accueil au lieu de quitter le site.
+let entreeHistorique = false;
+
+function haut() {
+  $('parcours').scrollTop = 0;
+}
+
 function montrer(id) {
-  for (const e of ECRANS) $(e).hidden = e !== id;
+  const dansParcours = id !== 'ecran-accueil';
+  // L'accueil reste affiché sous la surimpression : on retrouve sa position en revenant.
+  for (const e of ECRANS) if (e !== 'ecran-accueil') $(e).hidden = e !== id;
   document.body.dataset.ecran = id;
-  window.scrollTo(0, 0);
+  if (dansParcours) {
+    if ($('parcours').hidden) {
+      $('parcours').hidden = false;
+      document.body.classList.add('parcours-ouvert');
+      if (!entreeHistorique) { history.pushState({ parcours: true }, ''); entreeHistorique = true; }
+    }
+    haut();
+  } else {
+    $('ecran-accueil').hidden = false;
+    $('parcours').hidden = true;
+    document.body.classList.remove('parcours-ouvert');
+  }
+}
+
+/** Ferme le test et revient à l'accueil (par le bouton, la touche Échap ou le retour du navigateur). */
+function fermer(depuisHistorique) {
+  if ($('parcours').hidden) return;
+  if (!depuisHistorique && entreeHistorique) { history.back(); return; } // popstate rappellera fermer(true)
+  const ecran = ecranCourant();
+  if (!etat.debloque && ecran === 'ecran-question') suivi.compter(`quitter-q-${String(etat.i + 1).padStart(2, '0')}`, `Quitter à la question ${etat.i + 1}`);
+  else if (ecran === 'ecran-email') suivi.compter('quitter-email', 'Quitter à l\'étape email');
+  else suivi.compter('quitter-rapport', 'Quitter le rapport');
+  entreeHistorique = false;
+  etat.reponses = [];
+  etat.i = 0;
+  etat.demo = false;
+  montrer('ecran-accueil');
+  $('btn-commencer').focus({ preventScroll: true });
 }
 
 function ecranCourant() {
@@ -57,7 +95,7 @@ function poserQuestion() {
 
   etat.tempsQuestion = Date.now();
   suivi.compter(`q-${String(etat.i + 1).padStart(2, '0')}`, `Question ${etat.i + 1} affichée`);
-  window.scrollTo(0, 0);
+  haut();
   $('q-options').firstElementChild.focus({ preventScroll: true });
 }
 
@@ -189,10 +227,7 @@ async function telechargerRapport() {
 function recommencer() {
   suivi.compter('recommencer', 'Refaire le check-up');
   suivi.suivreContact('recommencer');
-  etat.reponses = [];
-  etat.i = 0;
-  etat.demo = false;
-  montrer('ecran-accueil');
+  fermer(false);
 }
 
 // --- Aperçu du rapport sur l'accueil (calculé sur les réponses fictives de l'exemple) ---
@@ -241,6 +276,9 @@ function brancher() {
     poserQuestion();
   });
   $('form-email').addEventListener('submit', validerEmail);
+  $('btn-quitter').addEventListener('click', () => fermer(false));
+  addEventListener('popstate', () => { if (entreeHistorique) { entreeHistorique = false; fermer(true); } });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('parcours').hidden) fermer(false); });
   $('btn-telecharger').addEventListener('click', telechargerRapport);
   $('btn-refaire').addEventListener('click', recommencer);
 

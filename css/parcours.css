@@ -62,3 +62,36 @@
   .champs { gap: 10px; }
   .mention { font-size: .8125rem; }
 }
+
+/* Le test en surimpression de l'accueil */
+.parcours {
+  position: fixed;
+  inset: 0;
+  z-index: 35;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--c-bg);
+  padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  animation: parcours-entre 220ms var(--ease-out);
+}
+@keyframes parcours-entre { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+body.parcours-ouvert { overflow: hidden; }
+.parcours-entete { position: sticky; top: 0; z-index: 31; background: color-mix(in srgb, var(--c-bg) 94%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--c-line); }
+.parcours-entete .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 10px; padding-bottom: 10px; }
+.parcours-entete .logo { height: 30px; }
+.bouton-quitter {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1.5px solid var(--c-line);
+  border-radius: var(--radius-badge);
+  background: var(--c-surface);
+  color: var(--c-ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.bouton-quitter:hover { border-color: var(--c-ink); }
+.bouton-quitter svg { width: 18px; height: 18px; }

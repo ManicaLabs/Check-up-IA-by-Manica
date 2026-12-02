@@ -43,6 +43,8 @@ Si une hypothèse change, les valeurs attendues de l'exemple dans `tools/test.mj
 
 ## Règle d'interface
 
+Le test s'ouvre en surimpression de l'accueil : une fois lancé, on le termine ou on le quitte (bouton « Quitter », touche Échap ou bouton retour du navigateur), ce qui ramène à l'accueil au même endroit. GoatCounter compte les sorties (`v2/quitter-q-NN`, `v2/quitter-email`, `v2/quitter-rapport`).
+
 L'action principale de chaque écran est visible sans défiler, sur téléphone (390 × 700) comme sur ordinateur (1280 × 720) : bouton « Commencer » dans le bloc d'accueil, dernière réponse de chaque question, bouton « Voir mon rapport », barre fixe « Télécharger le rapport (PDF) » sur le rapport.
 
 ## Données collectées
