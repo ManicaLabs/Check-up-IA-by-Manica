@@ -1397,7 +1397,7 @@ textarea.post {
 <body data-ecran="ecran-accueil">
 <header class="topbar">
   <div class="wrap topbar-in">
-  <a class="logo-lien" id="logo-accueil" href="v1/" aria-label="Check-up IA : accueil"><img class="logo logo-compact" src="img/logo-manica-300.png" width="300" height="111" alt="Manica"></a>
+  <a class="logo-lien" id="logo-accueil" href="https://manica.fr/" aria-label="Manica : retour au site manica.fr"><img class="logo logo-compact" src="img/logo-manica-300.png" width="300" height="111" alt="Manica"></a>
   <div class="topbar-right">
   <a class="lien-site" href="https://manica.fr/" data-lien-site title="Retour au site de Manica">manica.fr<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
   <button type="button" class="bouton-theme" id="btn-theme" aria-pressed="false" aria-label="Mode sombre" title="Passer en mode sombre">
@@ -2423,12 +2423,7 @@ textarea.post {
     }
   });
 
-  $('logo-accueil').addEventListener('click', event => {
-    if (document.body.dataset.ecran === 'ecran-erreur') return; // rechargement de la page
-    event.preventDefault();
-    if (document.body.dataset.ecran === 'ecran-accueil') window.scrollTo({ top: 0, behavior: mouvementReduit ? 'auto' : 'smooth' });
-    else allerAccueil();
-  });
+  // Archive : le logo mène à manica.fr, comme sur le reste du site (plus d'interception du clic).
 
   // --- Résultat ---
   let resultatCourant = null;
