@@ -5,7 +5,8 @@
 (function (w, d) {
   var CLE = 'checkup-ia:consentement';
   var DUREE = 182 * 24 * 3600 * 1000;
-  var BALISE = 'GTM-MXRQ8R3Z'; // balise Google de la propriété « checkup-ia.manica.fr » (flux G-30T20JPZHQ)
+  var BALISE = 'GTM-MXRQ8R3Z'; // balise Google de la propriété « checkup-ia.manica.fr »
+  var FLUX = 'G-30T20JPZHQ';
   var HOTE = 'checkup-ia.manica.fr';
 
   function lire() {
@@ -54,7 +55,11 @@
       ecrire(choix);
       bandeau.hidden = true;
       if (choix === 'accepte') chargerGoogle();
-      else if (avant === 'accepte' || w.googleCharge) { effacerCookiesGoogle(); w.location.reload(); }
+      else if (avant === 'accepte' || w.googleCharge) {
+        w['ga-disable-' + FLUX] = true; // interrupteur de Google : plus d'envoi ni de cookie en quittant la page
+        effacerCookiesGoogle();
+        w.location.reload();
+      }
     }
     bandeau.querySelector('[data-consentement="accepte"]').addEventListener('click', function () { choisir('accepte'); });
     bandeau.querySelector('[data-consentement="refuse"]').addEventListener('click', function () { choisir('refuse'); });
@@ -63,6 +68,8 @@
     });
     var choix = lire();
     if (choix === 'accepte') chargerGoogle();
+    // La balise peut réécrire son cookie pendant le rechargement qui suit un retrait : on repasse derrière elle.
+    else if (choix === 'refuse') effacerCookiesGoogle();
     // #cookies : lien « changer mon choix » des mentions légales.
     if (!choix || w.location.hash === '#cookies') montrer();
   }
