@@ -246,14 +246,15 @@ function apercu() {
 
 // --- Démarrage ---
 
+function commencer() {
+  etat.demo = false;
+  etat.i = 0;
+  montrer('ecran-question');
+  suivi.compter('debut', 'Check-up commencé');
+  poserQuestion();
+}
+
 function brancher() {
-  const commencer = () => {
-    etat.demo = false;
-    etat.i = 0;
-    montrer('ecran-question');
-    suivi.compter('debut', 'Check-up commencé');
-    poserQuestion();
-  };
   const voirExemple = () => {
     etat.demo = true;
     etat.reponses = [...contenu.exemple.reponses];
@@ -307,6 +308,16 @@ async function demarrer() {
   apercu();
   $('btn-commencer').disabled = false;
   $('btn-commencer-2').disabled = false;
+  // Lien direct depuis manica.fr (?demarrer) : la première question s'ouvre sans passer par l'accueil.
+  // Quitter ou revenir en arrière ramène alors à l'accueil du check-up.
+  const params = new URLSearchParams(location.search);
+  if (params.has('demarrer')) {
+    // On retire « demarrer » de l'adresse (les UTM restent) : recharger l'accueil ne relance pas le test.
+    params.delete('demarrer');
+    history.replaceState(null, '', location.pathname + (params.toString() ? `?${params}` : '') + location.hash);
+    suivi.compter('debut-lien-direct', 'Check-up ouvert par un lien direct');
+    commencer();
+  }
 }
 
 demarrer();
