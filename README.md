@@ -31,3 +31,7 @@ python3 -m http.server 8000
 `git push origin main` : GitHub Pages publie automatiquement (~1 min, cache ~10 min).
 
 Documentation complète : [docs/CDC.md](docs/CDC.md).
+
+## Version 2 (rapport chiffré)
+
+Dans `v2/`, servie à https://checkup-ia.manica.fr/v2/ : 12 questions sur l'activité, puis un rapport chiffré (heures et euros récupérables, 3 priorités, risques, plan sur 90 jours) contre un email professionnel. Contenu dans `v2/data/contenu.json`, vérification avec `node tools/test-v2.mjs`. Détails et mise en service de la collecte : [docs/V2.md](docs/V2.md).

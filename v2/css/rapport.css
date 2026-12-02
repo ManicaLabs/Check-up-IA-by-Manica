@@ -1,0 +1,107 @@
+/* Rapport : chiffre clé, détail par cas, priorités, risques, plan, prompts, barre d'action fixe. */
+
+/* En-tête du rapport : le chiffre et le réglage du coût horaire tiennent dans le premier écran. */
+.rapport-tete { padding-bottom: 8px; }
+.tete-grille { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: clamp(20px, 4vw, 56px); align-items: end; margin-top: 10px; }
+.titre-rapport { font-size: clamp(1.75rem, 3.6vw, 2.5rem); max-width: 22ch; }
+.grand-chiffre { margin-top: 10px; font-size: clamp(4.5rem, 13vw, 8.75rem); font-weight: 700; letter-spacing: -.04em; line-height: 1; color: var(--c-ink); white-space: nowrap; }
+.grand-chiffre .trait::after { bottom: -.02em; height: .1em; }
+.grand-chiffre small { margin-left: 8px; font-size: .28em; font-weight: 600; letter-spacing: 0; color: var(--c-muted); }
+.euros { margin-top: 22px; font-size: 1.25rem; color: var(--c-ink); }
+.euros b { white-space: nowrap; }
+.reglage label { margin-bottom: 0; }
+.reglage .petit { margin-top: 6px; }
+
+/* Détail par cas d'usage : barres HTML, valeur dans sa propre colonne. */
+.barres { display: grid; gap: 14px; margin-top: 8px; }
+.barre { display: grid; grid-template-columns: minmax(0, 15em) minmax(0, 1fr) 5.5em; gap: 14px; align-items: center; }
+.barre-titre { color: var(--c-ink); font-weight: 600; line-height: 1.25; }
+.barre-titre span { display: block; margin-top: 2px; color: var(--c-muted); font-size: .8125rem; font-weight: 400; }
+.piste { height: 28px; overflow: hidden; border-radius: var(--radius-badge); background: var(--c-sunken); }
+.piste i { display: block; height: 100%; border-radius: var(--radius-badge); background: var(--c-action); }
+.piste i.integration { background: light-dark(#1f4a3e, #8fa89d); }
+.barre-valeur { text-align: right; font-weight: 600; color: var(--c-ink); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.legende { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 16px; color: var(--c-muted); font-size: .875rem; }
+.legende i { display: inline-block; width: 12px; height: 12px; margin-right: 6px; border-radius: 50%; vertical-align: -1px; }
+.pastille-marche { background: var(--c-action); }
+.pastille-integration { background: light-dark(#1f4a3e, #8fa89d); }
+.note { margin-top: 18px; }
+
+/* Priorités : le cas, la solution, puis les deux façons de faire côte à côte. */
+.intro { margin-bottom: 22px; }
+.priorites { display: grid; gap: 14px; }
+.priorite {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.3fr) minmax(0, 1.6fr);
+  gap: clamp(16px, 3vw, 36px);
+  padding: 24px;
+  border-radius: var(--radius-card);
+  background: var(--c-surface);
+}
+.priorite-num { font-size: 2.75rem; font-weight: 700; line-height: 1; color: var(--c-action-edge); }
+.priorite h3 { margin-top: 6px; }
+.priorite-heures { margin-top: 6px; font-weight: 600; color: var(--c-ink); white-space: nowrap; }
+.priorite-solution { margin-bottom: 8px; font-weight: 600; color: var(--c-ink); }
+.voies { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.voie { padding: 12px 14px; border-radius: var(--radius-control); background: var(--c-bg); font-size: .9375rem; }
+.voie b { display: block; margin-bottom: 4px; }
+.voie-sur-mesure { background: var(--c-foret); color: #d3ddd6; }
+.voie-sur-mesure b { color: #f4f3ee; }
+
+/* Risques */
+.risques { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: clamp(20px, 4vw, 48px); }
+.jauge { display: flex; gap: 6px; margin: 12px 0; }
+.jauge i { flex: 1; height: 14px; border-radius: var(--radius-badge); background: var(--c-sunken); }
+.jauge i.pleine { background: var(--c-action); }
+.constats { margin: 0; padding-left: 20px; }
+.constats li { margin-bottom: 10px; }
+.constats li::marker { color: var(--c-action-edge); }
+
+/* Plan sur 90 jours */
+.plan { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.plan b { display: block; margin-bottom: 6px; font-size: 1.25rem; }
+
+/* Prompts : même bord gauche que les autres parties, largeur de lecture limitée. */
+.colonne-texte { max-width: 820px; }
+details { padding: 12px 0; border-top: 1px solid var(--c-line); }
+details:last-child { border-bottom: 1px solid var(--c-line); }
+summary { min-height: 28px; color: var(--c-ink); font-weight: 600; cursor: pointer; }
+pre {
+  margin: 10px 0;
+  padding: 16px;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius-control);
+  background: var(--c-surface);
+  color: var(--c-text);
+  font: .875rem/1.5 ui-monospace, Menlo, monospace;
+}
+
+/* Fin du rapport */
+.bloc-foret .discret a { color: var(--c-link); }
+.bloc-foret h2 { color: #f4f3ee; }
+.bloc-foret .discret { margin-top: 18px; }
+
+/* Barre fixe en bas du rapport */
+.barre-action {
+  position: sticky;
+  bottom: 0;
+  z-index: 30;
+  padding: 10px 0;
+  border-top: 1px solid var(--c-line);
+  background: color-mix(in srgb, var(--c-bg) 92%, transparent);
+  backdrop-filter: blur(8px);
+}
+.barre-action .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 18px; }
+
+@media (max-width: 900px) {
+  .priorite, .plan, .risques { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 600px) {
+  .tete-grille { grid-template-columns: minmax(0, 1fr); }
+  .barre { grid-template-columns: minmax(0, 1fr) 5em; }
+  .barre-titre { grid-column: 1 / -1; }
+  .voies { grid-template-columns: minmax(0, 1fr); }
+  #barre-heures { display: none; }
+}

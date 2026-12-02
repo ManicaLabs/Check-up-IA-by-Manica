@@ -47,6 +47,8 @@ function doPost(e) {
   try {
     const d = JSON.parse((e && e.postData && e.postData.contents) || '{}');
     if (d.type === 'contact-site') return contactSite_(d);
+    if (d.type === 'checkup-v2') return checkupV2_(d);
+    if (d.type === 'checkup-v2-suivi') return suiviV2_(d);
     const email = String(d.email || '').trim().slice(0, 120);
     const nom = String(d.nom || '').trim().slice(0, 80);
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) || nom.length < 2) return repondre({ ok: false, erreur: 'champs' });
@@ -412,4 +414,200 @@ function testerEmails() {
   const pdf = JOINDRE_PDF ? pdf_(d, d.nom) : null;
   notifier_(d, d.nom, NOTIFIER, pdf);
   envoyerRecap_(d, d.nom, NOTIFIER, pdf);
+}
+
+// =====================================================================================================
+// Check-up IA v2 (dossier v2/) : rapport chiffré. Voir docs/V2.md.
+// Deux onglets : « Leads v2 » (un contact par ligne) et « Suivi v2 » (ce que le contact fait dans son rapport).
+// =====================================================================================================
+
+const ONGLET_V2 = 'Leads v2';
+const COLONNES_V2 = [
+  'Date', 'E-mail', 'Prénom', 'Entreprise', 'Profil', 'Heures par mois', 'Coût horaire', 'Euros par an',
+  'Priorités', 'Risque', 'Réponses', 'Durée (s)', 'Retours en arrière', 'Source', 'Page', 'Id'
+];
+const ONGLET_SUIVI_V2 = 'Suivi v2';
+const COLONNES_SUIVI_V2 = ['Date', 'E-mail', 'Action', 'Détail', 'Secondes depuis l\'arrivée', 'Id'];
+
+function ongletAvec_(nom, colonnes) {
+  const classeur = SpreadsheetApp.getActiveSpreadsheet();
+  let feuille = classeur.getSheetByName(nom);
+  if (!feuille) {
+    feuille = classeur.insertSheet(nom);
+    feuille.appendRow(colonnes);
+    feuille.setFrozenRows(1);
+    feuille.getRange(1, 1, 1, colonnes.length).setFontWeight('bold');
+  }
+  return feuille;
+}
+
+// Cherche un id dans la dernière colonne des 500 dernières lignes ; renvoie la ligne trouvée ou null.
+function ligneParId_(feuille, nbColonnes, id) {
+  const derniere = feuille.getLastRow();
+  if (!id || derniere < 2) return null;
+  const debut = Math.max(2, derniere - 499);
+  const valeurs = feuille.getRange(debut, 1, derniere - debut + 1, nbColonnes).getValues();
+  return valeurs.find(l => l[nbColonnes - 1] === id) || null;
+}
+
+const nombreFr_ = n => Math.round(Number(n) || 0).toLocaleString('fr-FR');
+const liste_ = (v, max) => (Array.isArray(v) ? v.slice(0, max || 20) : []);
+
+function checkupV2_(d) {
+  const email = String(d.email || '').trim().slice(0, 120);
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return repondre({ ok: false, erreur: 'champs' });
+  const id = texte_(d.id, 60);
+  const prenom = texte_(d.prenom, 80).trim();
+
+  const verrou = LockService.getScriptLock();
+  verrou.waitLock(10000);
+  let nouveau = false;
+  try {
+    const feuille = ongletAvec_(ONGLET_V2, COLONNES_V2);
+    if (!id || !ligneParId_(feuille, COLONNES_V2.length, id)) {
+      const euros = d.euros || {};
+      feuille.appendRow([
+        new Date(),
+        email,
+        prenom,
+        texte_(d.entreprise, 120),
+        texte_(d.profil, 120),
+        Number(d.heures) || 0,
+        Number(d.cout_horaire) || 0,
+        `${nombreFr_(euros.bas)} à ${nombreFr_(euros.haut)} €`,
+        liste_(d.priorites, 3).map((p, i) => `${i + 1}. ${texte_(p.titre, 80)} (${Number(p.heures) || 0} h/mois)`).join('\n'),
+        texte_(d.risque && d.risque.niveau, 20),
+        liste_(d.reponses, 20).map((r, i) => `${i + 1}. ${texte_(r.question, 160)}\n   → ${texte_(r.reponse, 120)}`).join('\n').slice(0, 45000),
+        Number(d.parcours && d.parcours.secondes) || 0,
+        Number(d.parcours && d.parcours.retours) || 0,
+        source_(d),
+        texte_(d.page, 200),
+        id
+      ].map(protegerFormule_));
+      nouveau = true;
+    }
+  } finally {
+    verrou.releaseLock();
+  }
+
+  if (nouveau) {
+    if (NOTIFIER) essayer_(() => notifierV2_(d, email, prenom));
+    if (ENVOYER_RECAP && d.recap) essayer_(() => recapV2_(d, email, prenom));
+  }
+  return repondre({ ok: true });
+}
+
+function suiviV2_(d) {
+  const id = texte_(d.id, 60);
+  if (!/^v2-[a-z0-9]+$/.test(id)) return repondre({ ok: false, erreur: 'id' });
+  const verrou = LockService.getScriptLock();
+  verrou.waitLock(10000);
+  try {
+    const lead = ligneParId_(ongletAvec_(ONGLET_V2, COLONNES_V2), COLONNES_V2.length, id);
+    if (!lead) return repondre({ ok: false, erreur: 'inconnu' });
+    ongletAvec_(ONGLET_SUIVI_V2, COLONNES_SUIVI_V2).appendRow([
+      new Date(), lead[1], texte_(d.action, 40), texte_(d.detail, 120), Number(d.secondes) || 0, id
+    ].map(protegerFormule_));
+  } finally {
+    verrou.releaseLock();
+  }
+  return repondre({ ok: true });
+}
+
+// --- E-mails v2 ---
+
+function blocRapportV2_(d) {
+  const euros = d.euros || {};
+  const lignes = liste_(d.lignes, 10).map(l =>
+    `<tr><td style="padding:6px 0;border-bottom:1px solid ${C.line}">${html_(texte_(l.titre, 80))}<br><span style="font-size:12px;color:${C.muted}">${html_(texte_(l.hypothese, 160))}</span></td>
+     <td style="padding:6px 0;border-bottom:1px solid ${C.line};text-align:right;white-space:nowrap"><b>${Number(l.heures) || 0} h/mois</b></td></tr>`).join('');
+  const prios = liste_(d.priorites, 3).map((p, i) => `
+    <div style="margin:0 0 14px;padding:14px 16px;border:1px solid ${C.line};border-radius:12px">
+      <p style="margin:0 0 6px"><b>${i + 1}. ${html_(texte_(p.titre, 80))}</b> · ${Number(p.heures) || 0} h par mois</p>
+      <p style="margin:0 0 6px">${html_(texte_(p.solution, 300))}</p>
+      <p style="margin:0 0 4px;font-size:14px"><b>Pour tester seul :</b> ${html_(texte_(p.seul, 300))}</p>
+      <p style="margin:0 0 4px;font-size:14px"><b>Version sur mesure :</b> ${html_(texte_(p.sur_mesure, 300))}</p>
+      <p style="margin:0;font-size:14px;color:${C.muted}"><b>Premier pas :</b> ${html_(texte_(p.premier_pas, 400))}</p>
+    </div>`).join('');
+  const risque = d.risque || {};
+  const plan = liste_(d.plan, 3).map(p => `<li style="margin-bottom:6px"><b>${html_(texte_(p.periode, 30))}</b> : ${html_(texte_(p.texte, 300))}</li>`).join('');
+  return `
+    <p style="font-size:28px;font-weight:bold;margin:8px 0 0">${nombreFr_(d.heures)} h par mois</p>
+    <p style="margin:0 0 4px">récupérables, soit <b>${nombreFr_(euros.bas)} à ${nombreFr_(euros.haut)} €</b> par an (coût horaire ${Number(d.cout_horaire) || 0} €).</p>
+    ${h2Simple_('D\'où viennent ces heures')}
+    <table style="width:100%;border-collapse:collapse">${lignes}</table>
+    ${h2Simple_('Vos 3 priorités')}
+    ${prios}
+    ${h2Simple_(`Risque sur vos données : ${texte_(risque.niveau, 20)}`)}
+    <ul style="padding-left:20px">${liste_(risque.constats, 8).map(c => `<li style="margin-bottom:6px">${html_(texte_(c, 400))}</li>`).join('')}</ul>
+    ${h2Simple_('Votre plan sur 90 jours')}
+    <ul style="padding-left:20px">${plan}</ul>`;
+}
+
+function notifierV2_(d, email, prenom) {
+  const contenu = `
+    <p><b>Nouveau Check-up IA v2</b> : ${html_(email)}${prenom ? ` (${html_(prenom)})` : ''}${d.entreprise ? `, ${html_(texte_(d.entreprise, 120))}` : ''}</p>
+    <p style="color:${C.muted}">${html_(texte_(d.profil, 120))} · ${html_(source_(d) || 'accès direct')}</p>
+    ${blocRapportV2_(d)}
+    ${h2Simple_('Ses réponses')}
+    <ol style="padding-left:20px">${liste_(d.reponses, 20).map(r => `<li style="margin-bottom:4px">${html_(texte_(r.question, 160))}<br><b>${html_(texte_(r.reponse, 120))}</b></li>`).join('')}</ol>`;
+  MailApp.sendEmail({
+    to: NOTIFIER,
+    replyTo: email,
+    name: 'Check-up IA v2',
+    subject: `Check-up IA v2 : ${email} · ${nombreFr_(d.heures)} h/mois`,
+    htmlBody: page_('Nouveau Check-up IA v2', contenu)
+  });
+}
+
+function recapV2_(d, email, prenom) {
+  const lien = texte_(d.lien_rdv);
+  const bouton = /^https:\/\//.test(lien)
+    ? `<p style="text-align:center;margin:24px 0"><a href="${html_(lien)}" style="display:inline-block;background:${C.amber};color:${C.navy};font-weight:bold;text-decoration:none;padding:12px 22px;border-radius:24px">Prendre 30 minutes pour en parler</a></p>`
+    : '';
+  const contenu = `
+    <p>Bonjour${prenom ? ` ${html_(prenom)}` : ''},</p>
+    <p>Voici le rapport de votre Check-up IA. Les chiffres reposent sur des hypothèses prudentes, affichées ligne par ligne : remplacez-les par vos chiffres réels au bout d'un mois de test.</p>
+    ${blocRapportV2_(d)}
+    ${h2Simple_('Une question sur votre rapport ?')}
+    <p>Répondez simplement à cet e-mail, ou prenez 30 minutes avec moi.</p>
+    ${bouton}
+    <p>Cédric Delalande<br><span style="color:${C.muted}">Manica · IA utile et accompagnée</span></p>`;
+  const texte = [
+    `Bonjour${prenom ? ` ${prenom}` : ''},`, '',
+    `Votre Check-up IA : environ ${nombreFr_(d.heures)} h par mois récupérables.`, '',
+    'Vos 3 priorités :', ...liste_(d.priorites, 3).map((p, i) => `${i + 1}. ${texte_(p.titre, 80)} : ${texte_(p.solution, 300)}`), '',
+    lien ? `Prendre 30 minutes : ${lien}` : '', '', 'Cédric Delalande', 'Manica'
+  ].join('\n');
+  MailApp.sendEmail({
+    to: email,
+    replyTo: REPONDRE_A,
+    name: EXPEDITEUR_NOM,
+    subject: `Votre Check-up IA : ${nombreFr_(d.heures)} h par mois récupérables`,
+    body: texte,
+    htmlBody: page_('Votre Check-up IA', contenu)
+  });
+}
+
+// À lancer depuis l'éditeur pour créer les onglets v2.
+function installerV2() {
+  ongletAvec_(ONGLET_V2, COLONNES_V2);
+  ongletAvec_(ONGLET_SUIVI_V2, COLONNES_SUIVI_V2);
+  console.log('Onglets v2 prêts : ' + SpreadsheetApp.getActiveSpreadsheet().getUrl());
+}
+
+// À lancer depuis l'éditeur pour recevoir un exemple des deux e-mails v2 (sur NOTIFIER), sans toucher à la feuille.
+function testerEmailsV2() {
+  const d = {
+    email: NOTIFIER, prenom: 'Test', entreprise: 'Enseigne test', profil: 'Dirigeant·e · Enseigne avec magasins',
+    heures: 168, cout_horaire: 35, euros: { bas: 49500, haut: 91500 },
+    lignes: [{ titre: 'Brouillons de réponse aux clients', heures: 76, hypothese: '500 messages par semaine × 6 min × 35 %' }],
+    priorites: [{ titre: 'Brouillons de réponse aux clients', heures: 76, solution: 'Un assistant qui prépare les brouillons.', seul: 'Le prompt fourni.', sur_mesure: 'Un assistant intégré au SAV.', premier_pas: 'Lister les 10 questions fréquentes.' }],
+    risque: { niveau: 'élevé', constats: ['Sans règle écrite, chacun décide seul.'] },
+    plan: [{ periode: 'Jours 1 à 30', texte: 'Écrire une charte.' }],
+    reponses: [{ question: 'Quelle est votre activité ?', reponse: 'Enseigne avec magasins' }],
+    source: { utm_source: 'test' }, lien_rdv: 'https://manica.fr', recap: true
+  };
+  notifierV2_(d, NOTIFIER, 'Test');
+  recapV2_(d, NOTIFIER, 'Test');
 }

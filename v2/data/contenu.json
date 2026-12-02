@@ -1,0 +1,141 @@
+{
+  "_aide": "Textes et hypothèses du Check-up IA v2. Toute modification est vérifiée par node tools/test-v2.mjs.",
+  "version": "2.0.0",
+
+  "contact": {
+    "lien_rdv": "https://calendar.app.google/dQyJBwpYKtc184NdA",
+    "interlocuteur": "Cédric Delalande",
+    "confidentialite": "../mentions-legales.html#vos-donnees"
+  },
+
+  "leads": {
+    "url": "https://script.google.com/macros/s/AKfycbwhg1oHXcVct08LOA9hFqq1MYtu9pMUg-zNNbLGVDAbRQJr1PIsodD4fdRE82V-xzY/exec",
+    "recap_par_mail": true
+  },
+
+  "hypotheses": {
+    "semaines_par_mois": 4.33,
+    "fiche_minutes": 20,
+    "fiche_part": 0.5,
+    "message_minutes": 6,
+    "message_part": 0.35,
+    "avis_part": 0.6,
+    "remontee_heures_par_magasin": 1.5,
+    "remontee_part": 0.4,
+    "ressaisie_part": 0.7,
+    "reporting_part": 0.6,
+    "poids_integration": 1.6,
+    "cout_horaire": 35,
+    "cout_horaire_min": 20,
+    "cout_horaire_max": 80,
+    "fourchette": 0.3,
+    "arrondi_euros": 500
+  },
+
+  "profil": {
+    "secteurs": ["Enseigne avec magasins", "E-commerçant", "Tête de réseau de franchise"],
+    "roles": ["Dirigeant·e", "DSI / IT", "Marketing, e-commerce ou CRM"]
+  },
+
+  "questions": [
+    { "id": "secteur", "titre": "Quelle est votre activité ?", "aide": "Pour adapter les exemples de votre rapport.", "profil": "secteurs" },
+    { "id": "role", "titre": "Quelle est votre fonction ?", "aide": "Le rapport met en avant ce qui compte pour votre poste.", "profil": "roles" },
+    { "id": "effectif", "titre": "Combien de salariés compte votre entreprise ?", "aide": "Sert à estimer combien de personnes utilisent déjà l'IA sans cadre.",
+      "options": [["10 à 49", 30], ["50 à 99", 75], ["100 à 249", 170], ["250 et plus", 300]] },
+    { "id": "fiches", "titre": "Combien de fiches produits créez-vous ou mettez-vous à jour par mois ?", "aide": "Nouvelles références, changements de saison, traductions, corrections.",
+      "options": [["Moins de 20", 10], ["20 à 100", 60], ["100 à 500", 250], ["Plus de 500", 700]] },
+    { "id": "messages", "titre": "Combien de messages clients écrits recevez-vous par semaine ?", "aide": "Emails, chat, formulaires de contact, messages sur les réseaux.",
+      "options": [["Moins de 50", 25], ["50 à 200", 120], ["200 à 1 000", 500], ["Plus de 1 000", 1500]] },
+    { "id": "avis", "titre": "Que faites-vous des avis clients aujourd'hui ?", "aide": "Avis Google, avis produits, réponses aux enquêtes.",
+      "options": [["On ne les lit pas vraiment", 4], ["Lus au cas par cas", 6], ["Synthèse régulière faite à la main", 12], ["Un outil dédié s'en charge", 0]] },
+    { "id": "magasins", "titre": "Combien de points de vente compte votre réseau ?", "aide": "Magasins en propre, franchisés ou affiliés.",
+      "options": [["Aucun, nous vendons en ligne", 0], ["1 à 5", 3], ["6 à 30", 15], ["Plus de 30", 50]] },
+    { "id": "ressaisies", "titre": "Combien d'heures par semaine votre équipe passe-t-elle à ressaisir des données d'un outil à l'autre ?", "aide": "Commandes du site vers la logistique, stock entre site et magasins, factures vers la compta, exports Excel.",
+      "options": [["Presque rien", 0.5], ["Environ 2 heures", 2], ["5 à 10 heures", 7], ["Plus de 10 heures", 15]] },
+    { "id": "reporting", "titre": "Comment sont produits vos tableaux de bord ventes et stock ?", "aide": "Ce que vous regardez chaque semaine pour piloter.",
+      "options": [["Automatiquement, à jour en continu", 0], ["Un export et un Excel chaque semaine", 2], ["Consolidation à la main, plusieurs heures", 6], ["Pas de tableau de bord régulier", 1]] },
+    { "id": "connexions", "titre": "Vos outils (site, caisse, stock, compta) sont-ils reliés entre eux ?", "aide": "Une commande passée sur le site arrive-t-elle seule dans les autres outils ?",
+      "options": [["Oui, tout est synchronisé", 0], ["En partie", 1], ["Non, chacun fonctionne seul", 2], ["Je ne sais pas", 1]] },
+    { "id": "usage", "titre": "Comment l'IA est-elle utilisée chez vous aujourd'hui ?", "aide": "ChatGPT, Copilot, Gemini, Mistral ou un outil intégré.",
+      "options": [["Personne ne l'utilise, à ma connaissance", 0], ["Quelques personnes, chacune avec son compte perso", 2], ["Des outils choisis et payés par l'entreprise", 1], ["Des projets IA déjà en production", 1]] },
+    { "id": "regles", "titre": "Vos équipes savent-elles ce qu'elles ont le droit de coller dans un outil d'IA ?", "aide": "Données clients, fichier fidélité, prix d'achat, contrats fournisseurs.",
+      "options": [["Oui, c'est écrit dans une charte", 0], ["C'est dit à l'oral", 1], ["Non", 2], ["Je ne sais pas", 2]] }
+  ],
+
+  "cas": {
+    "fiches": {
+      "titre": "Rédaction des fiches produits",
+      "marche": true,
+      "solution": "Un générateur de fiches produits qui part des données fournisseur et propose titre, description et points clés au ton de votre marque.",
+      "quotidien": "Votre équipe relit et valide au lieu d'écrire.",
+      "seul": "ChatGPT ou Mistral avec le prompt fourni plus bas, une fiche à la fois.",
+      "sur_mesure": "Un outil relié à votre catalogue ou à votre site, qui traite les fiches par lots et les publie après validation.",
+      "premier_pas": "Prenez 20 fiches d'une même catégorie, faites-les rédiger à partir des données fournisseur, puis chronométrez la relecture.",
+      "prompt": "Tu rédiges des fiches produits pour [enseigne], qui vend [type de produits] à [type de clients].\nÀ partir des données ci-dessous, écris :\n- un titre de 70 caractères maximum,\n- une description de 80 à 120 mots, ton [simple / premium],\n- 4 points clés,\n- les informations manquantes que tu n'as pas pu déduire.\nN'invente aucune caractéristique.\n\nDonnées fournisseur :\n[coller ici]"
+    },
+    "messages": {
+      "titre": "Brouillons de réponse aux clients",
+      "marche": true,
+      "solution": "Un assistant qui lit chaque message client et prépare un brouillon de réponse à partir de vos réponses types.",
+      "quotidien": "Le conseiller relit, ajuste et envoie. Les cas sensibles restent traités à la main.",
+      "seul": "Vos réponses types dans un outil d'IA d'entreprise, avec le prompt fourni plus bas.",
+      "sur_mesure": "Un assistant intégré à votre messagerie ou à votre outil de SAV, qui connaît vos commandes et vos délais de livraison.",
+      "premier_pas": "Listez vos 10 questions clients les plus fréquentes et validez une réponse type pour chacune. L'IA s'en sert pour préparer des brouillons que l'équipe relit.",
+      "prompt": "Tu aides le service client de [enseigne]. Voici nos réponses types validées :\n[coller les réponses types]\n\nRègles : vouvoiement, 5 phrases maximum, aucune promesse de remboursement ou de délai qui ne figure pas dans les réponses types. Si la demande sort de ces cas, réponds seulement « À traiter par un conseiller ».\n\nMessage du client :\n[coller ici]"
+    },
+    "avis": {
+      "titre": "Synthèse des avis clients",
+      "marche": true,
+      "solution": "Une synthèse mensuelle de vos avis : les sujets qui reviennent, ce qui s'améliore, ce qui se dégrade.",
+      "quotidien": "Une page à lire chaque mois au lieu des avis un par un.",
+      "seul": "Un export des avis, puis le prompt fourni plus bas.",
+      "sur_mesure": "Une collecte automatique depuis Google et votre site, avec le rapport envoyé chaque mois.",
+      "premier_pas": "Exportez les avis du dernier mois et faites-en sortir les 5 sujets qui reviennent le plus, avec un exemple pour chacun.",
+      "prompt": "Voici les avis clients de [enseigne] pour [période].\nClasse-les par sujet (produit, livraison, accueil en magasin, prix, SAV…). Pour chaque sujet : nombre d'avis, tendance positive ou négative, un extrait représentatif. Termine par les 3 actions qui réduiraient le plus d'avis négatifs.\n\nAvis :\n[coller ici]"
+    },
+    "magasins": {
+      "titre": "Synthèse des remontées magasins",
+      "marche": true,
+      "solution": "Une synthèse des remontées magasins : problèmes communs, ruptures, demandes clients, magasins à rappeler.",
+      "quotidien": "La tête de réseau lit une page au lieu de dizaines d'emails.",
+      "seul": "Regrouper les comptes rendus du mois et utiliser le prompt fourni plus bas.",
+      "sur_mesure": "Un formulaire de remontée unique pour tous les magasins, résumé automatiquement chaque semaine.",
+      "premier_pas": "Regroupez un mois de comptes rendus de magasins et demandez une synthèse par thème : ruptures, réclamations, demandes des clients.",
+      "prompt": "Voici les comptes rendus envoyés par nos magasins pour [période].\nFais une synthèse en une page : problèmes qui reviennent dans plusieurs magasins, demandes clients récurrentes, ruptures signalées, et les magasins qui ont besoin d'une réponse rapide. Cite le magasin à chaque fois.\n\nComptes rendus :\n[coller ici]"
+    },
+    "ressaisies": {
+      "titre": "Fin des ressaisies entre outils",
+      "marche": false,
+      "solution": "Une synchronisation entre vos outils : une commande, un stock ou une facture saisis une fois arrivent partout.",
+      "quotidien": "Plus de copier-coller ni d'export Excel entre site, caisse, logistique et compta.",
+      "seul": "Les connecteurs déjà proposés par vos outils, ou Make et Zapier pour les flux simples.",
+      "sur_mesure": "Des connexions développées entre vos outils quand les connecteurs standards ne suffisent pas.",
+      "premier_pas": "Pendant une semaine, notez chaque ressaisie : quel outil, quelle donnée, combien de temps. Vérifiez ensuite si vos outils proposent déjà un connecteur entre eux : c'est souvent inclus et sous-utilisé."
+    },
+    "reporting": {
+      "titre": "Tableau de bord ventes et stock automatique",
+      "marche": false,
+      "solution": "Un tableau de bord ventes et stock qui se met à jour seul, avec vos 5 indicateurs clés.",
+      "quotidien": "Le lundi matin, les chiffres sont prêts. Personne ne consolide plus d'Excel.",
+      "seul": "Le module de reporting de votre caisse ou de votre ERP, ou Looker Studio branché sur vos exports.",
+      "sur_mesure": "Un tableau de bord qui croise toutes vos sources (site, magasins, stock), ouvert à chaque responsable.",
+      "premier_pas": "Choisissez les 5 indicateurs que vous regardez vraiment chaque semaine et l'outil d'où vient chacun. Beaucoup de caisses et d'ERP ont un module de reporting ou un export programmable à activer avant tout développement."
+    }
+  },
+
+  "risques": {
+    "usage_aucun": "Vous pensez que personne n'utilise l'IA. Avec {effectif} salariés, il est probable que certains l'utilisent déjà avec un compte personnel, sans que vous le sachiez.",
+    "usage_perso": "Des comptes personnels sont utilisés : ce qui y est collé (emails clients, fichiers, prix) sort de l'entreprise et peut servir à entraîner le modèle selon l'offre choisie.",
+    "usage_entreprise": "Vos outils sont choisis par l'entreprise : vérifiez que les contrats excluent l'usage de vos données pour l'entraînement et précisent où elles sont hébergées.",
+    "regles_aucune": "Sans règle écrite, chacun décide seul de ce qu'il peut coller. Les données du fichier fidélité sont des données personnelles au sens du RGPD.",
+    "regles_orales": "Une consigne orale ne suffit pas : les nouveaux arrivants ne l'ont pas, et elle ne protège pas l'entreprise en cas de litige.",
+    "ai_act": "Depuis février 2025, l'AI Act demande aux entreprises qui utilisent l'IA de s'assurer que leurs équipes sont suffisamment formées à ces outils.",
+    "options": "Pour les données sensibles, trois options selon votre budget : une offre entreprise dont le contrat exclut l'entraînement sur vos données, l'anonymisation avant de coller (noms, emails, numéros de carte fidélité), ou un modèle hébergé sur vos propres serveurs.",
+    "niveaux": ["faible", "faible", "modéré", "élevé", "élevé"]
+  },
+
+  "exemple": {
+    "_aide": "Réponses fictives utilisées par « Voir un exemple de rapport » (index de l'option choisie, dans l'ordre des questions).",
+    "reponses": [0, 0, 1, 2, 2, 1, 2, 2, 2, 1, 1, 2]
+  }
+}

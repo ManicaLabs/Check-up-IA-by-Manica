@@ -1,0 +1,183 @@
+/* Base : mise en page, typographie, boutons, champs, en-tête. Suit les règles du design system de la v1. */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--c-bg);
+  color: var(--c-text);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+  padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+
+/* Grain très léger, comme la v1 : fixe et sans interaction. */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+  background-image: url("../../img/grain.png");
+  opacity: .35;
+}
+
+::selection { background: color-mix(in srgb, var(--c-action) 35%, transparent); color: var(--c-ink); }
+
+button, a, label { touch-action: manipulation; }
+
+h1, h2, h3 { color: var(--c-ink); margin: 0; font-weight: 700; letter-spacing: -.025em; line-height: 1.08; text-wrap: balance; }
+h1 { font-size: clamp(2rem, 5.2vw, 3.1rem); }
+h2 { font-size: clamp(1.6rem, 3.6vw, 2.4rem); margin-bottom: 12px; }
+h3 { font-size: 1.35rem; font-weight: 600; letter-spacing: -.015em; }
+p, li { margin: 0; text-wrap: pretty; }
+p + p { margin-top: 10px; }
+b, strong { color: var(--c-ink); }
+a { color: var(--c-link); font-weight: 600; text-underline-offset: 4px; }
+:focus-visible { outline: 2px solid var(--c-focus); outline-offset: 2px; }
+
+.muted { color: var(--c-muted); }
+.petit { font-size: .9375rem; }
+.erreur { color: var(--c-error); font-size: .9375rem; min-height: 1.5em; margin: 8px 0 4px; }
+[hidden] { display: none !important; }
+
+/* Largeur : contenu jusqu'à 1140 px, colonne de lecture plus étroite pour les questions. */
+.wrap { width: 100%; max-width: calc(1140px + 2 * var(--gutter)); margin: 0 auto; padding: 0 var(--gutter); }
+.colonne { max-width: calc(var(--quiz) + 2 * var(--gutter)); }
+.bande { padding-block: clamp(28px, 4vw, 56px); }
+.bande-serree { padding-block: clamp(12px, 2.5vw, 28px); }
+.bande-creuse { background: var(--c-sunken); }
+
+/* Trait ambré tracé à la main, signature de manica.fr. */
+.trait { position: relative; white-space: nowrap; }
+.trait::after {
+  content: "";
+  position: absolute;
+  left: -2%;
+  right: -2%;
+  bottom: -.16em;
+  height: .3em;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20' preserveAspectRatio='none'%3E%3Cpath d='M3 13 C 30 5, 55 17, 85 10 S 140 4, 165 11 S 190 14, 197 8' fill='none' stroke='%23ee9658' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center / 100% 100%;
+}
+
+/* En-tête : logo et bouton de thème. */
+.entete { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 14px; padding-bottom: 10px; }
+.logo { display: block; width: auto; height: 34px; transition: filter 200ms var(--ease-out); }
+:root[data-theme="dark"] .logo { filter: invert(.93) hue-rotate(180deg); }
+.bouton-theme {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-badge);
+  background: transparent;
+  color: var(--c-ink);
+  cursor: pointer;
+}
+.bouton-theme svg { width: 22px; height: 22px; }
+.bouton-theme .icone-lune, :root[data-theme="dark"] .bouton-theme .icone-soleil { display: none; }
+:root[data-theme="dark"] .bouton-theme .icone-lune { display: block; }
+
+/* Boutons : ambre réservé à l'action principale (texte foncé), encre pour le reste. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 12px 24px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-control);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 150ms var(--ease-out), transform 220ms var(--ease-ressort);
+}
+.btn:active { transform: translateY(1px) scale(.99); }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.btn-ambre { background: var(--c-action); color: var(--c-action-ink); }
+.btn-ambre:hover { background: var(--c-action-hover); }
+.btn-encre { background: var(--c-ink); color: var(--c-bg); font-weight: 600; }
+.btn-compact { min-height: 46px; padding: 10px 18px; }
+
+.lien-bouton {
+  min-height: 44px;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  color: var(--c-link);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
+
+/* Champs */
+label { display: block; color: var(--c-ink); font-weight: 600; margin-bottom: 6px; }
+input[type="email"], input[type="text"] {
+  width: 100%;
+  min-height: 52px;
+  padding: 10px 14px;
+  border: 1.5px solid var(--c-control);
+  border-radius: var(--radius-control);
+  background: var(--c-surface);
+  color: var(--c-ink);
+  font: inherit;
+  font-size: 1rem;
+}
+input:focus { border-color: var(--c-ink); outline: none; box-shadow: 0 0 0 3px color-mix(in srgb, var(--c-action) 40%, transparent); }
+input[aria-invalid="true"] { border-color: var(--c-error); }
+input[type="range"] { width: 100%; height: 44px; accent-color: var(--c-action); }
+
+/* Cartes et bloc forêt */
+.carte { background: var(--c-surface); border: 1px solid var(--c-line); border-radius: var(--radius-card); padding: 20px 22px; }
+.bloc-foret {
+  border-radius: var(--radius-bloc);
+  padding: clamp(24px, 5vw, 56px);
+  background: radial-gradient(120% 140% at 100% 0%, #2a5c4d 0%, var(--c-bg) 55%);
+}
+.chapo { font-size: 1.1875rem; color: var(--c-ink); max-width: 60ch; }
+.discret { color: var(--c-muted); }
+
+/* Message bref (copie…) */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 84px;
+  z-index: 50;
+  transform: translateX(-50%);
+  padding: 10px 18px;
+  border-radius: var(--radius-badge);
+  background: var(--c-foret);
+  color: #f4f3ee;
+  font-size: .9375rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 200ms var(--ease-out);
+}
+.toast.est-visible { opacity: 1; }
+
+@media (max-width: 600px) {
+  .bloc-foret { border-radius: var(--radius-card); }
+  .chapo { font-size: 1.0625rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}

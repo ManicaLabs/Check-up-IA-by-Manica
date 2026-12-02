@@ -1,0 +1,90 @@
+/* Jetons du design system « Forêt et ambre » de Manica, repris tels quels de la v1 (index.html à la racine).
+   À garder identiques : toute évolution se fait d'abord dans le design system. */
+@font-face {
+  font-family: "Figtree";
+  src: url("../../fonts/figtree-latin.woff2") format("woff2");
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Thème : sans choix, la préférence du système ; data-theme (script du <head>, bouton soleil/lune) le fixe. */
+:root { color-scheme: light dark; }
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+
+:root {
+  --c-bg: light-dark(#f4f3ee, #0f1c18);
+  --c-surface: light-dark(#ffffff, #162722);
+  --c-sunken: light-dark(#e4ece5, #1e342c);      /* teinte forêt claire : héros, pastilles, pistes */
+  --c-line: light-dark(#d5ddd4, #2a433a);        /* séparateurs décoratifs uniquement */
+  --c-control: light-dark(#7a8c84, #6f8a7f);     /* bordures de champs : 3:1 sur c-bg et c-surface */
+  --c-ink: light-dark(#16302a, #eef2ec);
+  --c-text: light-dark(#2f433c, #d3ddd6);
+  --c-muted: light-dark(#56665f, #9db0a7);       /* plancher du texte : 5:1 au moins */
+  --c-graphite: light-dark(#3e5a50, #8fa89d);    /* traits et pictos */
+  --c-action: light-dark(#e8874a, #ee9658);      /* ambre : l'action principale, jamais en texte */
+  --c-action-hover: light-dark(#db7838, #f2a877);
+  --c-action-edge: light-dark(#8c4a1a, #f2a877); /* repères ambrés qui doivent tenir 3:1 */
+  --c-action-ink: light-dark(#16302a, #0f1c18);  /* texte posé sur l'ambre */
+  --c-link: light-dark(#8c4a1a, #f2a877);
+  --c-foret: light-dark(#1f4a3e, #224c40);
+  --c-focus: light-dark(#16302a, #ee9658);
+  --c-error: light-dark(#b42318, #ff8a7a);
+  --c-success: light-dark(#1f6f43, #84d3a5);
+  --c-success-bg: light-dark(#ddefe3, #183327);
+  --c-warn: light-dark(#8a4b08, #f2b66b);
+  --c-warn-bg: light-dark(#fbebd2, #33280f);
+  --c-ombre: light-dark(rgb(22 48 42 / .28), rgb(0 0 0 / .5));
+
+  --radius-petit: 12px;
+  --radius-control: 14px;
+  --radius-card: 24px;
+  --radius-bloc: 36px;
+  --radius-badge: 999px;
+  --ombre-carte: 0 22px 44px -24px var(--c-ombre);
+  --contour-phare: 0 0 0 3px var(--c-action);
+
+  --font-sans: "Figtree", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --ease-out: cubic-bezier(.23, 1, .32, 1);       /* retours d'action */
+  --ease-ressort: cubic-bezier(.34, 1.4, .64, 1); /* léger rebond : survols, éléments qui flottent */
+  --gutter: 20px;
+  --measure: 36rem;
+  --quiz: 46rem;
+}
+
+/* Navigateurs sans light-dark() (Safari < 17.5) : mode clair seulement. */
+@supports not (color: light-dark(#000, #fff)) {
+  :root {
+    --c-bg: #f4f3ee; --c-surface: #ffffff; --c-sunken: #e4ece5; --c-line: #d5ddd4; --c-control: #7a8c84;
+    --c-ink: #16302a; --c-text: #2f433c; --c-muted: #56665f; --c-graphite: #3e5a50;
+    --c-action: #e8874a; --c-action-hover: #db7838; --c-action-edge: #8c4a1a; --c-action-ink: #16302a;
+    --c-link: #8c4a1a; --c-foret: #1f4a3e; --c-focus: #16302a; --c-error: #b42318;
+    --c-success: #1f6f43; --c-success-bg: #ddefe3; --c-warn: #8a4b08; --c-warn-bg: #fbebd2;
+    --c-ombre: rgb(22 48 42 / .28);
+  }
+}
+
+/* Bloc forêt (rendez-vous, bulle) : mêmes jetons en clair et en sombre, tous les composants suivent. */
+[data-theme="foret"] {
+  color-scheme: dark;
+  --c-bg: #1f4a3e;
+  --c-surface: #26574a;
+  --c-sunken: #1a4036;
+  --c-line: #346556;
+  --c-control: #7fa596;
+  --c-ink: #f4f3ee;
+  --c-text: #e4ece5;
+  --c-muted: #b5cabf;
+  --c-graphite: #9dbbae;
+  --c-action: #ee9658;
+  --c-action-hover: #f2a877;
+  --c-action-edge: #f2a877;
+  --c-action-ink: #16302a;
+  --c-link: #f6bc92;
+  --c-focus: #ee9658;
+  background-color: var(--c-bg);
+  color: var(--c-text);
+}
