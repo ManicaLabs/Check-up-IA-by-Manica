@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self'; img-src 'self' data: https://manica.goatcounter.com; font-src 'self'; connect-src 'self' https://manica.goatcounter.com https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'self'; worker-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at https://*.googletagmanager.com; style-src 'self'; img-src 'self' data: https://manica.goatcounter.com https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self'; connect-src 'self' https://manica.goatcounter.com https://script.google.com https://script.googleusercontent.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'self'; worker-src 'self'">
 <title>Check-up IA : combien d'heures l'IA ferait gagner à votre entreprise | Manica</title>
 <meta name="description" content="12 questions sur votre activité. Un rapport chiffré : heures et euros récupérables, 3 priorités, risques sur vos données et plan sur 90 jours. Gratuit.">
 <link rel="canonical" href="https://checkup-ia.manica.fr/">
@@ -194,6 +194,7 @@
       <h2>Check-up IA</h2>
       <ul>
         <li><a href="mentions-legales.html">Mentions légales et confidentialité</a></li>
+        <li><a href="mentions-legales.html#vos-donnees" data-consentement-ouvrir>Gestion des cookies</a></li>
         <li><a href="https://github.com/ManicaLabs/Check-up-IA-by-Manica">Code source</a></li>
         <li><a href="v1/">Ancienne version du test</a></li>
       </ul>
@@ -279,6 +280,17 @@
 </div>
 
 <div class="toast" id="toast" role="status"></div>
+
+<!-- Mesure d'audience Google : rien n'est chargé sans « Accepter » (js/consentement.js). Accepter et Refuser ont le même poids (CNIL). -->
+<section id="bandeau-consentement" class="consentement" hidden aria-labelledby="consentement-titre">
+  <h2 id="consentement-titre">Mesure d'audience</h2>
+  <p>Avec votre accord, Google Analytics mesure la fréquentation de cette page et dépose des cookies pour 13 mois au plus. Sans accord, rien de Google n'est chargé. <a href="mentions-legales.html#vos-donnees">En savoir plus</a></p>
+  <div class="consentement-choix">
+    <button type="button" class="btn btn-encre btn-compact" data-consentement="accepte">Accepter</button>
+    <button type="button" class="btn btn-encre btn-compact" data-consentement="refuse">Refuser</button>
+  </div>
+</section>
+<script src="js/consentement.js" defer></script>
 
 <!-- GoatCounter : même version figée et même empreinte que la v1. no_onload : la page vue est comptée par js/suivi.js. -->
 <script data-goatcounter="https://manica.goatcounter.com/count" data-goatcounter-settings='{"no_onload": true}'

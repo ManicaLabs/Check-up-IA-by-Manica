@@ -26,6 +26,7 @@ Depuis le 2 décembre 2026, c'est la page d'accueil de https://checkup-ia.manica
 | `js/pdf.js` | Rapport en PDF téléchargeable (jsPDF, chargé seulement au clic) |
 | `js/vendor/jspdf-4.2.1.umd.min.js` | Bibliothèque jsPDF 4.2.1, licence MIT (`LICENSE-jspdf.txt`) |
 | `js/suivi.js` | GoatCounter et envoi à Apps Script |
+| `js/consentement.js` | Bandeau de consentement ; charge la balise Google Analytics après « Accepter » |
 | `js/dom.js` | Création d'éléments (texte toujours via `textContent`), copie, message bref |
 | `js/theme.js` | Bouton clair / sombre (même clé que la v1) |
 | `tools/test.mjs` | Vérification du contenu et des calculs |
@@ -52,6 +53,8 @@ L'action principale de chaque écran est visible sans défiler, sur téléphone 
 ## Données collectées
 
 **GoatCounter, anonyme** (chemins `v2/…`, sans donnée personnelle) : page vue, début, chaque question affichée (`v2/q-01` à `v2/q-12`), abandon (`v2/abandon-q-07`, `v2/abandon-email`), étape email affichée, email refusé, rapport débloqué, parties lues, prompt copié, coût horaire modifié, rapport téléchargé, clic sur le rendez-vous, exemple ouvert. Le taux d'abandon question par question se lit en comparant `q-NN` et `q-NN+1`.
+
+**Google Analytics, après consentement** (propriété « checkup-ia.manica.fr » du compte Manica Labs, flux `G-30T20JPZHQ`) : la balise Google `GTM-MXRQ8R3Z` n'est chargée que par `js/consentement.js`, sur `checkup-ia.manica.fr`, après « Accepter » dans le bandeau de l'accueil. Elle compte les visites et leur provenance, avec les mesures automatiques de Google (défilement, liens sortants, envoi du formulaire sans son contenu). Cookies limités à ce sous-domaine, 13 mois ; choix gardé 6 mois, modifiable par « Gestion des cookies » en pied de page. Le parcours question par question reste dans GoatCounter.
 
 **Apps Script, après l'email** (même application web que la v1, `leads.url`) :
 

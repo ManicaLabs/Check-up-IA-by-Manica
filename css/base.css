@@ -173,6 +173,24 @@ input[type="range"] { width: 100%; height: 44px; accent-color: var(--c-action); 
 }
 .toast.est-visible { opacity: 1; }
 
+/* Bandeau de consentement (js/consentement.js) : au-dessus du test en surimpression et de la barre du rapport. */
+.consentement {
+  position: fixed;
+  inset: auto 16px 16px;
+  z-index: 60;
+  max-width: 34rem;
+  margin-inline: auto;
+  padding: 20px;
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius-card);
+  background: var(--c-surface);
+  box-shadow: 0 12px 40px rgb(0 0 0 / .18);
+}
+.consentement h2 { margin-bottom: 6px; font-size: 1.125rem; letter-spacing: 0; }
+.consentement p { font-size: .9375rem; }
+.consentement-choix { display: flex; gap: 12px; margin-top: 14px; }
+.consentement-choix .btn { flex: 1; }
+
 @media (max-width: 600px) {
   .bloc-foret { border-radius: var(--radius-card); }
   .chapo { font-size: 1.0625rem; }

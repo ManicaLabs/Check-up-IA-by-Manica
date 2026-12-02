@@ -9,7 +9,7 @@ Adresse : https://checkup-ia.manica.fr/. Gratuit et sans engagement. Code source
 - Le rapport est calculé dans le navigateur par des règles simples, sans modèle d'IA, avec des hypothèses prudentes affichées ligne par ligne (par exemple : fiches par mois × 20 min × 50 % automatisable).
 - Il donne : les heures récupérables par mois et une fourchette en euros par an (coût horaire réglable), le détail par cas d'usage, 3 priorités avec la solution et deux façons de la mettre en place (seul avec un outil du marché, ou en version sur mesure), un niveau de risque sur les données (RGPD, AI Act), un plan sur 90 jours et des prompts prêts à l'emploi.
 - Le rapport détaillé s'affiche contre une adresse e-mail professionnelle et se télécharge en PDF.
-- Données : avant l'e-mail, seule une mesure d'audience anonyme et sans cookie (GoatCounter) est faite. Avec l'e-mail, Manica reçoit les réponses, le rapport et ce que la personne fait dans son rapport ; rien n'est revendu.
+- Données : avant l'e-mail, seule une mesure d'audience est faite, sans les réponses : GoatCounter, anonyme et sans cookie, et Google Analytics si la personne l'accepte dans le bandeau. Avec l'e-mail, Manica reçoit les réponses, le rapport et ce que la personne fait dans son rapport ; rien n'est revendu.
 
 ## Éditeur
 - [Manica](https://manica.fr/): Entreprise française d'accompagnement en intelligence artificielle et de développement logiciel pour les PME et ETI, basée à Grenoble (Isère). Sans lien avec les sociétés homonymes d'architecture ou de logistique.

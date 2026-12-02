@@ -49,6 +49,26 @@ test('adresse de réception des contacts renseignée', () => {
   assert.match(contenu.leads.url, /^https:\/\/script\.google\.com\/macros\/s\/.+\/exec$/);
 });
 
+// --- Mesure d'audience Google ---
+
+test('Google n\'est chargé que par le bandeau de consentement, que la CSP de l\'accueil autorise', () => {
+  const lire = f => readFileSync(new URL(`../${f}`, import.meta.url), 'utf8');
+  const accueil = lire('index.html');
+  const csp = /http-equiv="Content-Security-Policy" content="([^"]+)"/.exec(accueil)[1];
+  // Hors CSP, aucune page ni aucun script ne nomme Google Analytics : seul js/consentement.js le charge.
+  for (const f of ['404.html', 'mentions-legales.html', 'js/main.js', 'js/suivi.js', 'js/rapport.js', 'sw.js']) {
+    assert.doesNotMatch(lire(f), /googletagmanager\.com|google-analytics\.com/, f);
+  }
+  assert.doesNotMatch(accueil.replace(csp, ''), /googletagmanager\.com|google-analytics\.com/);
+  assert.match(csp, /script-src [^;]*https:\/\/\*\.googletagmanager\.com/);
+  assert.match(csp, /connect-src [^;]*https:\/\/\*\.google-analytics\.com/);
+  // Accepter et Refuser sont tous deux présents, et le bandeau est caché tant que le script ne l'affiche pas.
+  assert.match(accueil, /<section id="bandeau-consentement"[^>]* hidden/);
+  for (const choix of ['accepte', 'refuse']) assert.ok(accueil.includes(`data-consentement="${choix}"`), choix);
+  assert.ok(accueil.includes('<script src="js/consentement.js" defer></script>'));
+  assert.match(lire('js/consentement.js'), /analytics_storage: 'granted', ad_storage: 'denied'/);
+});
+
 // --- Calculs ---
 
 const ex = contenu.exemple.reponses;
