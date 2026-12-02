@@ -1,11 +1,11 @@
 # Check-up IA by Manica
 
-> Test gratuit en ligne pour les enseignes, e-commerçants et têtes de réseau de franchise : 12 questions sur l'activité de l'entreprise, puis un rapport chiffré des heures et des euros que l'IA et l'automatisation pourraient faire gagner. En français. Édité par Manica (MANICA LABS, Grenoble).
+> Test gratuit en ligne pour les PME : une douzaine de questions sur l'activité de l'entreprise (enseigne, e-commerçant ou marque, tête de réseau, grossiste B2B, éditeur de logiciel ou autre activité), puis un rapport chiffré des heures et des euros que l'IA et l'automatisation pourraient faire gagner. En français. Édité par Manica (MANICA LABS, Grenoble).
 
 Adresse : https://checkup-ia.manica.fr/. Gratuit et sans engagement. Code source public : https://github.com/ManicaLabs/Check-up-IA-by-Manica.
 
 ## Comment fonctionne le test
-- 12 questions d'un clic : activité, fonction, effectif, fiches produits, messages clients, avis, points de vente, ressaisies entre outils, tableaux de bord, outils reliés ou non, usage actuel de l'IA, règles sur les données.
+- Une douzaine de questions d'un clic, adaptées à l'activité choisie : effectif, puis selon le métier fiches produits, messages clients, avis, points de vente, commandes reçues par email, devis, tickets de support, documentation, comptes rendus de réunion, recherche d'information ; et pour tous : ressaisies entre outils, tableaux de bord, outils reliés ou non, usage actuel de l'IA, règles sur les données.
 - Le rapport est calculé dans le navigateur par des règles simples, sans modèle d'IA, avec des hypothèses prudentes affichées ligne par ligne (par exemple : fiches par mois × 20 min × 50 % automatisable).
 - Il donne : les heures récupérables par mois et une fourchette en euros par an (coût horaire réglable), le détail par cas d'usage, 3 priorités avec la solution et deux façons de la mettre en place (seul avec un outil du marché, ou en version sur mesure), un niveau de risque sur les données (RGPD, AI Act), un plan sur 90 jours et des prompts prêts à l'emploi.
 - Le rapport détaillé s'affiche contre une adresse e-mail professionnelle et se télécharge en PDF.

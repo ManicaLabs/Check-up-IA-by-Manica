@@ -10,6 +10,10 @@ La v2 ne note plus les connaissances de la personne : elle chiffre ce que l'IA e
 
 Depuis le 2 décembre 2026, c'est la page d'accueil de https://checkup-ia.manica.fr/. L'ancienne version (test de connaissances, score sur 100) est archivée dans `v1/`, servie à `/v1/` sans indexation, avec ses outils (`v1/outils/`) et son cahier des charges (`v1/docs/CDC.md`). La branche git `archive-v1` garde son dernier état complet. L'adresse `/v2/` redirige vers la racine.
 
+## Activités
+
+La première question propose 6 activités : enseigne avec magasins, e-commerçant ou marque, tête de réseau (franchise, groupement, centrale d'achat), grossiste ou distributeur B2B, éditeur de logiciel, autre activité. Une question portant `pour: [index…]` dans `data/contenu.json` ne s'affiche que pour ces activités (11 à 12 questions par parcours). Une réponse donnée à une question devenue masquée (changement d'activité en cours de route) n'entre pas dans le calcul.
+
 ## Fichiers
 
 | Fichier | Rôle |
