@@ -263,6 +263,7 @@ function brancher() {
   };
   $('btn-commencer').addEventListener('click', commencer);
   $('btn-commencer-2').addEventListener('click', () => { suivi.compter('debut-bas-de-page', 'Commencer (bas de page)'); commencer(); });
+  $('btn-commencer-entete').addEventListener('click', () => { suivi.compter('debut-entete', 'Commencer (en-tête)'); commencer(); });
   $('btn-exemple').addEventListener('click', voirExemple);
   $('btn-exemple-2').addEventListener('click', voirExemple);
   $('q-retour').addEventListener('click', () => {
@@ -308,6 +309,7 @@ async function demarrer() {
   apercu();
   $('btn-commencer').disabled = false;
   $('btn-commencer-2').disabled = false;
+  $('btn-commencer-entete').disabled = false;
   // Lien direct depuis manica.fr (?demarrer) : la première question s'ouvre sans passer par l'accueil.
   // Quitter ou revenir en arrière ramène alors à l'accueil du check-up.
   const params = new URLSearchParams(location.search);
