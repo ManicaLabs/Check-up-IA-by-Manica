@@ -30,7 +30,10 @@ function enTete(r, contenu, etat) {
       el('div', {},
         el('h1', { class: 'titre-rapport' }, `Environ ${nombre(r.total)} heures par mois pourraient être récupérées dans votre entreprise.`),
         el('p', { class: 'grand-chiffre', 'aria-hidden': 'true' }, el('span', { class: 'trait' }, nombre(r.total)), el('small', {}, 'h / mois')),
-        el('p', { class: 'euros' }, 'Soit ', montant, ' par an au coût horaire choisi.')
+        el('p', { class: 'euros' }, 'Soit ', montant, ' par an au coût horaire choisi.'),
+        el('p', { class: 'cta-tete' },
+          el('a', { class: 'btn btn-ambre btn-rdv', href: contenu.contact.lien_rdv, target: '_blank', rel: 'noopener', onclick: () => etat.surRdv && etat.surRdv('haut') }, 'Prendre rendez-vous avec ' + contenu.contact.interlocuteur),
+          el('span', { class: 'petit muted' }, '30 minutes pour transformer ce rapport en plan d\'action.'))
       ),
       el('div', { class: 'carte reglage' },
         el('label', { for: 'cout-horaire' }, 'Coût horaire chargé : ', valeurCout, ' €'),

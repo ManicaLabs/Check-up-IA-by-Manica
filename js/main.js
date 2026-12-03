@@ -290,6 +290,8 @@ function brancher() {
   addEventListener('popstate', () => { if (entreeHistorique) { entreeHistorique = false; fermer(true); } });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('parcours').hidden) fermer(false); });
   $('btn-telecharger').addEventListener('click', telechargerRapport);
+  $('btn-rdv').href = contenu.contact.lien_rdv;
+  $('btn-rdv').addEventListener('click', () => { suivi.compter('rdv', 'Clic : prendre 30 minutes (barre)'); suivi.suivreContact('rdv_clic'); });
   $('btn-refaire').addEventListener('click', recommencer);
 
   // Abandon : la page passe en arrière-plan avant le rapport. Anonyme : on note seulement l'étape.
