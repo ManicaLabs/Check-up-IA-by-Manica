@@ -130,8 +130,8 @@ function fin(r, contenu, etat) {
     el('div', { class: 'bloc-foret', 'data-theme': 'foret' },
       el('h2', {}, 'Gardez ce rapport'),
       el('p', { class: 'chapo' }, 'Téléchargez-le en PDF pour le partager avec votre équipe, puis remplacez nos hypothèses par vos chiffres réels au bout d\'un mois de test.'),
-      el('p', { class: 'petit discret' }, `Une question sur votre rapport ? ${contenu.contact.interlocuteur}, de Manica, répond volontiers : `,
-        el('a', { href: contenu.contact.lien_rdv, target: '_blank', rel: 'noopener', onclick: () => etat.surRdv && etat.surRdv() }, 'prendre 30 minutes'), '.')
+      el('p', {}, el('a', { class: 'btn btn-ambre', href: contenu.contact.lien_rdv, target: '_blank', rel: 'noopener', onclick: () => etat.surRdv && etat.surRdv('fin') }, 'Prendre 30 minutes avec ' + contenu.contact.interlocuteur)),
+      el('p', { class: 'petit discret' }, `Une question sur votre rapport ? ${contenu.contact.interlocuteur}, de Manica, vous répond.`)
     )
   );
 }
@@ -145,6 +145,7 @@ export function afficher(conteneur, r, contenu, etat) {
     risques(r),
     planSection(r),
     prompts(r, etat) || '',
-    fin(r, contenu, etat)
+    fin(r, contenu, etat),
+    el('a', { class: 'rdv-flottant', href: contenu.contact.lien_rdv, target: '_blank', rel: 'noopener', onclick: () => etat.surRdv && etat.surRdv('flottant') }, 'Prendre rendez-vous')
   );
 }

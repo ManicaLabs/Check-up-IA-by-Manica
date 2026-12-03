@@ -83,6 +83,26 @@ pre {
 .bloc-foret h2 { color: #f4f3ee; }
 .bloc-foret .discret { margin-top: 18px; }
 
+/* Bouton rendez-vous flottant sur le côté du rapport */
+.rdv-flottant {
+  position: fixed;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 29;
+  writing-mode: vertical-rl;
+  padding: 20px 14px;
+  border-radius: 14px 0 0 14px;
+  background: var(--c-action);
+  color: var(--c-action-ink);
+  font-weight: 700;
+  line-height: 1;
+  text-decoration: none;
+  box-shadow: -4px 4px 18px var(--c-ombre);
+}
+.rdv-flottant:hover { background: var(--c-action-hover); }
+.rdv-flottant:focus-visible { outline: 3px solid var(--c-focus); outline-offset: 2px; }
+
 /* Barre fixe en bas du rapport */
 .barre-action {
   position: sticky;
@@ -99,6 +119,7 @@ pre {
   .priorite, .plan, .risques { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 600px) {
+  .rdv-flottant { writing-mode: horizontal-tb; top: auto; bottom: 84px; right: 12px; transform: none; border-radius: 999px; padding: 14px 18px; }
   .tete-grille { grid-template-columns: minmax(0, 1fr); }
   .barre { grid-template-columns: minmax(0, 1fr) 5em; }
   .barre-titre { grid-column: 1 / -1; }

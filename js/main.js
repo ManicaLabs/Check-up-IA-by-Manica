@@ -191,7 +191,7 @@ function afficherRapport() {
     surCout: v => { suivi.compter('cout-modifie', 'Coût horaire modifié'); suivi.suivreContact('cout_horaire', String(v)); },
     surPrompt: l => { copier(l.prompt, 'Prompt copié'); suivi.compter(`prompt-copie-${l.id}`, `Prompt copié : ${l.titre}`); suivi.suivreContact('prompt_copie', l.titre); },
     surOuverture: l => suivi.suivreContact('prompt_ouvert', l.titre),
-    surRdv: () => { suivi.compter('rdv', 'Clic : prendre 30 minutes'); suivi.suivreContact('rdv_clic'); }
+    surRdv: (lieu) => { suivi.compter('rdv', 'Clic : prendre 30 minutes' + (lieu ? ' (' + lieu + ')' : '')); suivi.suivreContact('rdv_clic'); }
   });
   $('barre-heures').textContent = `${r.total.toLocaleString('fr-FR')} h par mois récupérables`;
   montrer('ecran-rapport');
